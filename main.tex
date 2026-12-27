@@ -1,0 +1,1326 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.85in,centering,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{28,65,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Degree-four Friedlander--Milnor comparison for SL2(C) and homological stability of slope 7/4},pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\Cone}{Cone}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\title{\LARGE Degree-four Friedlander--Milnor comparison for\\[2pt]
+$\SL_2(\CC)$ and homological stability of slope $7/4$}
+\author{Peiwei Wu and Qian Peng\thanks{Corresponding author: Qian Peng (\href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}).}}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Friedlander--Milnor comparison for $\SL_2(\CC)$ and $\GL_2(\CC)$
+is an isomorphism in degree four at every prime.
+We identify the kernel of stabilization with the first homology of
+$\GL_3$ with coefficients in the tensor square of the Steinberg module.
+Duality acts trivially in a two-flag spectral sequence and by negation
+on ordered apartment generators. At the prime two a pair of specializations
+annihilates the generators indexed by squares.
+Over an algebraically closed field of characteristic different from $\ell$,
+we obtain vanishing of the relative mod-$\ell$ homology of consecutive
+general and special linear groups in degrees $4d<7m$, where $m$ is
+the larger rank.
+\end{abstract}
+
+\section*{Introduction}
+For a Lie group $G$, let $G^\delta$ denote its underlying discrete group.
+The Friedlander--Milnor conjecture asks whether
+$BG^\delta\to BG$ induces an isomorphism in homology with finite
+coefficients. Milnor proved split surjectivity with finite coefficients
+for Lie groups with finitely many components \cite[Theorem~1]{Mil}.
+For the complex general linear groups Suslin's theorem gives the
+isomorphism after passage to stable rank \cite[Theorem~9.22]{Dup}, following \cite{SusL}.
+With prime field coefficients in degree four, Mirzaii proved that stabilization from $\GL_2(\CC)$ to rank three is surjective
+and that the next stabilization is an isomorphism
+\cite[Propositions~4.1--4.2]{Mir}. The question is injectivity at the
+first step.
+
+Throughout, $\ell$ is a prime and $k=\FF_\ell$. Homology of an abstract
+group has trivial coefficients $k$ unless otherwise indicated. We identify
+the topological classifying spaces of the complex groups with those of
+their maximal compact subgroups.
+\begin{mainthm}\label{thm:four}
+Comparison is an isomorphism through degree four for
+$\SL_2(\CC)$, $\GL_2(\CC)$ and $\PSL_2(\CC)$ at every prime. In particular
+\[
+ H_4(\SL_2(\CC))\cong H_4(BSU(2);k)=k,\qquad
+ H_4(\GL_2(\CC))\cong H_4(BU(2);k)=k^2.
+\]
+The integral group $H_4(\SL_2(\CC);\ZZ)$ is divisible.
+\end{mainthm}
+
+Let $F$ be algebraically closed with $\operatorname{char} F\ne\ell$.
+Put $G_m=\GL_m(F)$, $S_m=\SL_m(F)$, $T_m=(F^\times)^m$ and $G_0=S_0=1$.
+Stabilization adds a trivial line.
+\begin{mainthm}\label{thm:range}
+For $m\ge1$ one has
+\[
+ H_d(G_m,G_{m-1};k)=H_d(S_m,S_{m-1};k)=0
+ \qquad\text{if }4d<7m.
+\]
+For $F=\CC$ and $n\ge1$, Lie comparison for $G_n$ and $S_n$ is an
+isomorphism in degrees $4(i+1)<7(n+1)$. Over $\CC$ both assertions
+and the comparisons of Theorem~\ref{thm:four} hold with any finite
+abelian coefficient group.
+\end{mainthm}
+
+\begin{mainthm}\label{thm:fields}
+For $H=\GL_n$ or $\SL_n$, $n\ge1$, and $4(i+1)<7(n+1)$, the natural map
+\[
+ H^i_{\et}(BH_F;k)\longrightarrow H^i(H(F);k)
+\]
+is an isomorphism. For each $s$ there is a bound depending only on
+$H,\ell,i,s$ for the support of a filling of any mod-$\ell$ bar
+boundary of degree $i$ supported on at most $s$ terms, uniformly in $F$.
+\end{mainthm}
+
+\paragraph{The first missing relative group.}
+Galatius, Kupers and Randal-Williams prove relative vanishing for
+$3d<5m$ \cite[Theorem~F(iii)]{GL}. The point $(m,d)=(3,5)$ is on
+their boundary. The connecting homomorphism identifies this group with
+\[
+ V=\ker\bigl(H_4(G_2)\longrightarrow H_4(G_3)\bigr).
+\]
+We show that $V$ vanishes by computing an action on
+$W=H_1(G_3;\St(F^3)^{\otimes 2})$ in two ways. A pair of flags
+can retain a two-dimensional block in just four ways in column one.
+The incidence relations between them leave one copy of $V$. A scalar
+cycle prevents the only remaining differential from reaching it.
+This gives $W\cong V$ and identifies the action of inverse transpose
+combined with exchange of the two flags.
+
+For the second computation we use the symbols and shuffles of
+Charlton, Radchenko and Rudenko \cite{CRR}, the duality calculation of
+Kupers, Rudenko and Sierra \cite[Theorem~8.3 and Lemma~8.7]{KRS},
+and the cyclic argument of Aoki \cite[\S3]{Aoki}. The rational sign
+theorem concerns the Goncharov Lie coalgebra. To compute the action on
+the full double Steinberg homology in finite characteristic, we first
+take the kernel on ordered vector bases. A shuffle has augmentation
+three but represents a primitive product. This distinction gives the
+lift at three. At two the signs coincide, and a separate square
+identity is needed.
+
+The propagation from rank three uses the cellular method of
+\cite{Cell,GL}. In particular the next possible relative cell, in
+rank four and degree eight, explains the strict inequality in
+Theorem~\ref{thm:range}. At ranks $2,5,6,9$ the upper comparison degrees
+increase from $3,8,10,15$ to $4,9,11,16$, respectively.
+We make no claim at $(m,d)=(4,7)$, in degree five for $\SL_2(\CC)$,
+or in degree four for the discrete compact group $SU(2)$.
+
+\paragraph{Ordered configurations.}
+In his preprint of December 25, 2026, Julien Menet \cite{Men}
+isolates two obstructions in the odd-prime Dupont--Sah calculation,
+studies the residual cocycles and constructs an explicit order-three
+cycle over $\mathbb Q(\zeta_3)$. His six-point construction lies in
+ordered orbit degree five. Section~\ref{sec:orbits} deduces divisibility
+in orbit degree four from Theorem~\ref{thm:four}. In
+Appendix~\ref{app:cycle} we determine the fate of Menet's cycle over
+$\CC$. Its integral class retains order three although its reduction
+modulo three vanishes.
+
+\section{The stabilization kernel}\label{sec:input}
+\subsection{A comparison lemma}
+We use homological mapping cones, with the source shifted up by one.
+The extra degree in the following observation will be needed both for
+central quotients and for changes of coefficients.
+\begin{lemma}\label{lem:cone}
+Let $f:E\to E'$ be a map of fibrations over the same path-connected CW base
+$B$, with fiber map $f_b$. There is a spectral sequence
+\[
+ E^2_{p,q}=H_p(B;\mathcal H_q(\Cone(f_b)))\Longrightarrow
+ H_{p+q}(\Cone(f)).
+\]
+For any map $u$ the coefficient sequence is
+\[
+ 0\to\operatorname{coker} H_q(u)\to H_q(\Cone(u))
+ \to\ker H_{q-1}(u)\to0 .
+\]
+Thus for a surjection on homology the cone gives shifted kernels.
+Vanishing of the cone through $a+1$ is equivalent to isomorphism
+through $a$ together with surjectivity in degree $a+1$.
+If fiber cone homology has trivial monodromy through degree $r$, the
+two cones vanish through $r$ simultaneously.
+\end{lemma}
+\begin{proof}
+Use the fiberwise mapping cylinder pair and filter its relative chains
+over the skeleta of $B$. The exact sequence follows from the cone
+triangle. If $q\le r$ is the first nonzero fiber row, then its column
+zero is the whole coefficient group. All incoming differentials
+start in smaller rows and there is no exit. The converse follows
+from the first quadrant.
+\end{proof}
+
+For determinant fibrations the action on each absolute fiber homology
+group is trivial. Multiply a conjugating matrix by a scalar making
+its determinant one. At stable rank do this in a finite rank containing
+the matrix and a cycle representing the class. For maps between such
+fibrations over $BF^\times$ the cone action is also trivial. Indeed,
+$u(g)=g-1$ maps the coefficient extension in Lemma~\ref{lem:cone}
+into its submodule and kills that submodule. Thus $u(gh)=u(g)+u(h)$.
+The target is killed by $\ell$ and $F^\times$ is divisible.
+
+\subsection{Stable input and detection on the torus}\label{sec:torus}
+The previous relative range gives an isomorphism out of rank $n$
+for $3(i+1)<5(n+1)$. In particular ranks two and three are stable
+through degrees three and five, respectively. We spell out how the
+maps from the torus are identified in these degrees.
+
+In characteristic zero use the span
+$F\leftarrow\overline{\mathbb Q}\to\CC$, and in characteristic $p>0$
+use $\overline{\FF}_p\to F$. On stable $\GL$ homology each arrow
+induces an isomorphism by Suslin's rigidity theorem
+\cite[Corollary~1]{SusA}, in its group homology form as used in
+\cite[proof of Corollary~3.9]{Mir}. Each arrow also induces an
+isomorphism on torus homology. For an algebraically closed extension
+$K\subset L$, the divisible group $L^\times/K^\times$ is torsion-free,
+since an element with a power in $K^\times$ belongs to $K^\times$.
+A rational vector group is acyclic in positive degrees over $k$.
+Indeed any class comes from a finitely generated free abelian subgroup
+and dies on adjoining $\ell$-divisions of a basis, by the exterior
+description of its homology. Apply the extension sequence and products.
+
+Over $\CC$ we use stable comparison and Milnor's solvable case
+\cite[Lemma~3]{Mil}. Over $\overline{\FF}_p$ we use the finite-closure
+comparison \cite[Proposition~2.3]{FM}, \cite{Bek} for $H=\GL_j,\SL_j$ and split tori. The
+cohomological map is evaluation on points of the simplicial scheme
+$[s]\mapsto H^s$, from \'etale cohomology to discrete group cohomology.
+It commutes with diagonal inclusion, determinant and addition of a
+line. The source has the usual Chern class description, as for
+the complex classifying space \cite[Theorem~3.1 and Lemmas~3.2--3.3]{Bek}.
+No field inclusion between different characteristics is used.
+
+Here is a direct check of the detector. Choose a primitive $\ell$-th
+root to identify the twists. On $\mu_\ell^j$ the universal classes
+restrict to the elementary symmetric functions of the coordinate
+first Chern classes $t_i$. For one coordinate, lifting the character
+values to powers of a primitive $\ell^2$-th root in the Kummer
+sequence gives the cocycle
+\[
+ u(a,b)=\lfloor(a+b)/\ell\rfloor,\qquad 0\le a,b<\ell.
+\]
+It is the polynomial generator of cyclic cohomology, the square of
+the degree-one generator at two. Over $\CC$ the exponential sequence
+gives the same formula. This checks the maps as well as the dimensions.
+In particular the monomials dual to $t_1^2,t_1t_2$ pair against
+$c_1^2,c_2$ in columns $(1,0)^t,(2,1)^t$. The determinant is one,
+including at two. Adding a zero root gives the same test in rank three.
+
+Now $H_5(G_3)=0$, and the relative sequence reads
+\[
+ 0\longrightarrow H_5(G_3,G_2;k)\xrightarrow{\partial} H_4(G_2)
+ \longrightarrow H_4(G_3)\longrightarrow0 .
+\]
+Permutation matrices act by inner automorphisms. Hence the image of
+$H_4(T_2)$ has dimension at most two, one for each exponent pattern.
+By the preceding test its stabilization has dimension two, all of
+$H_4(G_3)$. It therefore complements $V$ without any assumption of
+rigidity in degree four at rank two. Over $\CC$ topological stabilization
+in degree four is an isomorphism, so $V$ is precisely the comparison
+kernel.
+
+\subsection{The determinant and inverse transpose}
+The section $t\mapsto\operatorname{diag}(t,1)$ identifies the base
+homology with all of $H_i(G_2)$ through degree three. In the Serre
+sequence the base row is protected by this section. A first nonzero
+positive fiber row in degrees at most three would survive at column
+zero by triviality of the action, a contradiction. Hence
+$H_i(S_2)=0$ for $1\le i\le3$. In total degree four all mixed terms
+vanish, and the only remaining possible incoming differential to the
+fiber edge starts on the protected row. We obtain a split sequence
+\[
+ 0\longrightarrow H_4(S_2)\longrightarrow H_4(G_2)
+ \xrightarrow{\det_*} H_4(F^\times)\longrightarrow0 .
+\]
+The kernel $V$ lies in the fiber since determinant commutes with
+stabilization. Over $\CC$ the analogous topological sequence and
+torus comparison identify it with the kernel for $S_2$ as well.
+On $S_2$, inverse transpose is conjugation by
+$\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+It follows that inverse transpose fixes $V$ pointwise.
+
+\section{Two flags and the action of duality}\label{sec:flags}
+Write $D(U)=\St(U)\otimes_k\St(U)$ with diagonal action.
+For a basis $u$, let $[u]$ denote its apartment, the alternating
+sum of flags of partial spans in all orders. Identify the dual vector
+space with the original one in the standard coordinates. Write $\DD$
+for the involution induced by inverse transpose on the group and
+$[u]\otimes[v]\mapsto[v^\vee]\otimes[u^\vee]$ on the module,
+with dual bases in their original order.
+\begin{prop}\label{prop:flag}
+One has
+\[
+ H_1(G_2;D(F^2))=0,\qquad
+ W:=H_1(G_3;D(F^3))\cong V .
+\]
+Under the second identification $\DD$ acts by the identity.
+\end{prop}
+\begin{proof}
+
+Let $A_i(U)$ be the free $k$-space on strict flags of $i$ nonzero proper subspaces,
+with the empty flag in degree zero. The boundary deletes entries with alternating
+signs, including the augmentation from a single subspace. For $\dim U=j$, this
+complex has its only homology in degree $j-1$, equal to the Steinberg module
+$\operatorname{St}(U)$ by Solomon--Tits. For $j=2,3$ consider
+\[
+ E^1_{p,q}=H_q(G_j;(A\otimes A)_p)\ \Longrightarrow\
+ H_{p+q-2j+2}(G_j;D(F^j)).
+\]
+Filter the total complex of the group bar resolution tensored over
+$k[G_j]$ with $A\otimes A$ by flag degree. The differentials go from
+$(p,q)$ to $(p-r,q+r-1)$. Taking flag homology first gives the
+displayed abutment by the K\"unneth formula.
+
+Two flags have a simultaneous adapted basis. If the filtrations
+have $a,b$ successive quotients, their orbit is specified by an
+$a\times b$ matrix of nonnegative integers of sum $j$ with no empty
+row or column. Its rectangular partial sums are the dimensions of the
+intersections. Indeed one obtains a splitting by choosing complements
+of the sums of the two preceding intersections inside each intersection.
+Deleting a subspace adds adjacent rows or adjacent columns.
+
+The stabilizer has a block diagonal Levi subgroup with one general
+linear factor per nonzero entry. The remaining allowed blocks are
+strictly triangular in a linear extension of the block order.
+Filtering the unipotent radical by block distance gives additive
+successive quotients. In characteristic zero these are rational vector
+groups, and in characteristic $p>0$ they are unions of finite $p$-groups.
+In either case the radical is mod-$\ell$ acyclic in positive degrees.
+Thus block diagonal inclusion is inverse on homology to Levi projection.
+By Shapiro's lemma a face acts by merging blocks and permuting coordinates.
+A change of splitting induces only inner conjugation. There is no
+multiplicity from orbit sizes.
+
+\smallskip\noindent\emph{The relevant rows.}
+In degree $q=2$ the row is the complex of two coordinate flags with a marked
+coordinate modulo simultaneous permutations. In degree $q=4$ the torus part consists
+of the two analogous complexes for the exponent patterns $(2,0,0)$ and $(1,1,0)$ when
+$j=3$. Here one uses the monomial basis \emph{dual} to the powers of first Chern
+classes. For any block the coinvariants of this basis map isomorphically to the torus
+image, by Section~\ref{sec:torus} and restriction of symmetric polynomials. The maps
+forget the flags and preserve the mark or monomial. No averaging is involved.
+
+For $j=3$ there is in addition a direct summand in row four. Each orbit having a
+two-dimensional block contributes one $V$, by the K\"unneth formula and
+Section~\ref{sec:input}. Merging that block into dimension three kills it. Keeping
+the block transports it by the identity on $V$. All faces preserve the torus part.
+This gives four copies in column one, one each for a line or plane on either side.
+Column two has four more, represented by two equal lines, two equal planes, and the
+two orders of a complementary line and plane. All other configurations in columns two
+or higher have only one-dimensional blocks. The boundary is the incidence map of the
+complete bipartite graph $K_{2,2}$ from edges to vertices, with opposite signs at the
+ends. With vertices $L_1,L_2,R_1,R_2$ indexed by side and dimension,
+and edges in the order $11,12,21,22$, its matrix on the multiplicity
+spaces is
+\[
+ \begin{pmatrix}
+ -1&-1&0&0\\0&0&-1&-1\\1&0&1&0\\0&1&0&1
+ \end{pmatrix}.
+\]
+Its cokernel identifies the four copies of $V$ with the same sign.
+Its kernel also contributes a copy in column two, of total degree six.
+
+The rows $q=1,3$ vanish. At $(0,5)$ we use $H_5(G_3)=0$.
+Let $P$ be the shifted augmented complex of flags of
+nonempty proper subsets of $\{1,\ldots,j\}$. Then each of the marked complexes above
+is $(P\otimes P)_H$ where $H$ stabilizes one monomial. It is the shifted augmented
+chain complex of the quotient of the join of two barycentrically subdivided simplex
+boundaries by $H$. The simplex stabilizers fix the vertices pointwise, since they
+preserve the factor and the size of each subset. For $j=2,q=2$ the stabilizer is
+trivial and the join is a circle. For $j=3$ each stabilizer is generated by a
+transposition. Identify each boundary equivariantly with the circle of the real
+standard representation by radial projection. The join is the unit sphere of two
+copies of this representation. The transposition negates a real two-plane and fixes
+its complementary two-plane pointwise. The quotient is a 3-sphere, as is seen by
+doubling the angular coordinate in the negated plane and keeping its radius. In
+particular these complexes have only top homology, in column $2j-2$. It follows
+already for $j=2$ that
+\[
+             H_1(G_2;D(F^2))=0
+\]
+by inspecting total degree three.
+
+\smallskip\noindent\emph{Lifting the possible source.} For $j=3$, in total degree five only $E^2_{1,4}=V$ remains. The $d_2$ source $(3,3)$ is zero, and the only remaining possible incoming arrow is
+\[
+               d_3:E^3_{4,2}\longrightarrow E^3_{1,4}.
+\]
+Its source on page two is one-dimensional. To lift a generator, take a standard basis $a,b,c$ and the paired apartments
+\[
+        [a,b,c]\otimes[a-b,b-c,c].
+\]
+
+Both factors are cycles. Their only common chamber is
+$\langle c\rangle<\langle b,c\rangle$, occurring with permutation
+$321$ in each, hence with product of signs $+1$. Take a scalar $g$
+of order $\ell$. The normalized bar chain
+$\sum_{i=1}^{\ell-1}[g^i\mid g]$ has integral boundary $\ell[g]$
+and pairs to one with the carry class of Section~\ref{sec:torus}.
+Tensor it with the paired apartments and include the scalar subgroup
+in $G_3$. Both boundaries vanish over $k$, since scalars fix every flag.
+On the orbit of equal chambers the three coordinates in $H_2(T_3)$
+are $(1,1,1)$, each detected separately. This vector is nonzero even
+at three. No boundary enters column four and the total cycle lifts a
+generator of $E^2_{4,2}$. Thus $d_3=0$. There is no column five,
+and only one graded piece on the desired diagonal.
+
+\smallskip\noindent\emph{The sign.}
+On flags of length $i$ take annihilators and reverse the flag with
+sign $(-1)^{i(i-1)/2}$. The sign ratio in consecutive degrees compensates
+for reversal of the face order. Exchange of factors of lengths $i,j$
+also contributes $(-1)^{ij}$. On a rank-three apartment the reversal
+of a basis order has sign $-1$ and the flag reversal has sign $-1$.
+Exchange of two top factors is positive. This realizes $\DD$ on the
+abutment. In column one all signs are positive and a vertex goes to
+the vertex of complementary dimension on the other side.
+On the common two-block the map acts by inverse transpose, which
+fixes $V$ by Section~\ref{sec:input}. Passing to the cokernel gives
+\begin{equation}\label{eq:positive}
+                 \DD|_W=+1 .
+\end{equation}
+\end{proof}
+
+\section{Ordered bases and products}\label{sec:bases}
+The sign in \eqref{eq:positive} can also be computed on relations
+between apartments. We need a free module before passing to
+coinvariants, since a permutation quotient may lose information in
+small characteristic.
+
+Set $U=F^3$, $G=G_3$, $D=D(U)$. In this section the apartment formulas work over both
+$\mathbb Z$ and $k$. Over $\ZZ$ we take both Steinberg modules and their tensor
+product
+over $\ZZ$, keeping $F$ as the field of the flags. The pairing on
+$D$ takes the dot product of chamber coefficients in its two factors.
+It is invariant under $G$.
+
+\subsection{The product module}
+For each splitting $U=L\oplus P$ into a line and a plane, multiply $D(L)$ and $D(P)$
+by concatenating apartments in each factor. Here $D(L)$ has a preferred generator. In
+rank two an apartment is the difference of its two points in the projective line.
+Concatenation with a line is well-defined by the triangle identity for differences,
+or by expansion of the flags of a three-dimensional apartment. Let $M\subset D$ be
+the sum of these product images and let
+\[
+       \mathcal P=\bigoplus_{L\oplus P=U}D(L)\otimes D(P).
+\]
+We use $\mathcal P$ only for this induced module.
+
+The \emph{symbol} $s$ projects a pair of complete flags to zero unless they are
+opposite. In dimension three write them as $(A<H),(B<J)$ with $A,B$ lines, $H,J$
+planes. Opposite means $A\not\subset J$, $B\not\subset H$. A surviving pair maps to
+the negative of the word $(A,H\cap J,B)$ of independent lines. In rank two use minus
+the ordered pair of distinct lines and zero on the diagonal. The sign is the sign of
+the reversing permutation in these two ranks. For products with a line the symbol is
+the sum over the three insertions of that line in the rank-two word. Indeed for the
+flags to be opposite the line must enter in reverse positions in the two flags. The
+insertion signs then have positive product. These formulas are the rank-two and
+rank-three instances of \cite[Lemma~19 and Proposition~20]{CRR}.
+
+\begin{lemma}\label{lem:prod}
+$M_G$ is free of rank one over the coefficients, and $H_1(G;M)=0$ over $k$.\end{lemma}
+
+\begin{proof}
+Consider the kernel $J$ of $\mathcal P\to M$. In a relation, denote by $u_a(b,c)$ the
+coefficient of the ordered pair $(b,c)$ in the rank-two symbol from the summand
+$(a,\langle b,c\rangle)$, with $a,b,c$ independent lines. The coefficient of the word
+$(a,b,c)$ is
+\[
+                  u_a(b,c)+u_b(a,c)+u_c(a,b)=0 .
+\]
+Interchanging $b,c$ proves $u_a(b,c)=u_a(c,b)$. The rank-two symbol is injective. A
+tensor of reduced zero-cycles is a matrix with zero row and column sums, so the
+off-diagonal part determines the diagonal. Symmetric off-diagonal data are the unique
+sum of the symbols of squares $[b,c]\otimes[b,c]$ indexed by unordered pairs. Hence
+the kernel is a direct sum over unordered independent triples of the sum-zero
+submodules of the three choices of distinguished line. Conversely these relations
+really do vanish, since each choice gives the same square of a rank-three apartment.
+The coinvariants of each sum-zero module under the symmetric group vanish. Indeed all
+ordered differences become equal, and adding two successive differences gives a
+third. The stabilizer contains $\mathfrak S_3$, so $J_G=0$.
+
+By Shapiro, $\mathcal P_G$ is the rank-two double Steinberg coinvariant module, free
+of rank one. Indeed, this follows since the tensors $[a,b]\otimes[a,c]$ for distinct
+projective points generate, lie in one orbit and have pairing one. Squares are sums
+of two such tensors by inserting a third point, and a disjoint pair is reduced by
+introducing a common point. The exact sequence now gives $\mathcal P_G\simeq M_G$.
+Over $k$ we also have $H_1(G;\mathcal P)=0$ by the rank-two calculation in
+Proposition~\ref{prop:flag}, Shapiro, K\"unneth and $H_1(G_1)=0$. Since $J_G=0$ this
+proves the claim.
+\end{proof}
+
+\subsection{Normalization at a functional}
+Let $\mathcal B$ be free on ordered \emph{vector} bases $b=(v_1,v_2,v_3)$ of $U$. Use the map $f:\mathcal B\to D$ given by
+\[
+ \begin{aligned}
+ C(a,b,c)&=[a,b,c]\otimes[a-b,b-c,c],\\
+ L(a,b,c)&=[a,a+b,a+b+c]\otimes[a,b,c],\\
+ f((a,b,c))&=C(a,b,c).
+ \end{aligned}
+\]
+
+These are sign conventions for the iterated integral and
+polylogarithm apartments of \cite{CRR}. For $Q=C,L$ set
+$\Sigma Q=Q(a,b,c)+Q(b,a,c)+Q(b,c,a)$. The two shuffles are
+\[
+\begin{aligned}
+ \Sigma C&=[a,b,c]\otimes[a,b-c,c],\\
+ \Sigma L&=[a,b,b+c]\otimes[a,b,c].
+\end{aligned}
+\]
+These are the rank-three identities of \cite[Proposition~33]{CRR}.
+One can check them integrally by expanding each apartment as the sum
+of the six chambers $(u_i<\langle u_i,u_j\rangle)$ with coefficient
+$\operatorname{sgn}(i,j,k)$. For instance, after putting the first
+factors of $\Sigma C$ in the order $a,b,c$, the second factors give
+\[
+ [a-b,b-c,c]-[b-a,a-c,c]+[b-c,c-a,a]=[a,b-c,c].
+\]
+All bases involved are unimodular in the original basis, so these
+chamber identities also specialize in positive characteristic.
+Subtracting shuffles with the same two other terms gives
+$L(a,b,c)\equiv L(c,b,a)\pmod M$. The $C$ shuffles span $M$,
+since the three distinct points in a generating plane tensor can
+be written as the lines of $b,c,b-c$ by scaling $b,c$.
+
+\begin{lemma}\label{lem:norm}
+For each nonzero functional $h$ the elements $C(v_1,v_2,v_3)$
+with $h(v_i)=1$ span $D/M$. In particular $f$ is surjective.
+\end{lemma}
+\begin{proof}
+Put $H=\ker h$ and fix a chamber $R_0<H$. For every opposite
+chamber $Y<K$ there is a unique apartment containing the two,
+with lines $R_0,K\cap H,Y$. This apartment has no other chamber
+opposite the fixed one. Subtracting such apartments eliminates
+the opposite chambers from a cycle integrally. The subgraph of all nonopposite
+chamber edges in the incidence graph is a tree. Every such edge
+has a point on $H$ or a plane through $R_0$. Outside the two stars
+of the central edge, its other endpoint is a leaf by uniqueness
+of joins and intersections. Thus apartments whose first two lines
+are in $H$ span the Steinberg module.
+
+Start, therefore, with a pair of apartments $[a,b,c]\otimes[d,e,f']$ whose first two
+lines in each factor lie in $H$. If $c=f'$ as lines, the pair is a product. Otherwise
+set $r=H\cap\langle c,f'\rangle$. Split $[a,b]$ at $r$ in $H$, and for each resulting
+$[u,r,c]$ split $[d,e]$ at $u$. Up to signs we get pairs
+\[
+                       [u,r,c]\otimes [u,s,f'] .
+\]
+Terms with $s=r$ are products because $\langle r,c\rangle=\langle r,f^\prime\rangle$
+complements $u$. In each other term choose nonzero vectors $p,q,w$ on $u,s,f'$ such
+that $p+q$ lies on $r$ and $p+q+w$ on $c$. This is possible by the two incidence
+conditions and distinctness. The pair is $L(p,q,w)$. Reverse the three arguments
+modulo products and use the identity
+\[
+                L(w,q,p)=C(w+q+p,w+q,w).
+\]
+All three vectors evaluate to $h(w)\ne0$. Rescaling together leaves the apartments unchanged. The shuffles account for $M$, proving surjectivity as well.
+\end{proof}
+
+\subsection{The signed expansion}
+Put $v_0=0$. Denote the line of $v_j-v_i$ by $ij$ and concatenate
+three edge labels to form a word. The symbol of $C(v_1,v_2,v_3)$
+has the following signed terms $\mathcal T$, in the conventions of
+\cite[Lemma~30]{CRR} and \cite[(15)--(17)]{KRS}:
+\[
+\begin{array}{rrr}
+ +010203&+021203&-011203\\
+ +020312&+032312&-022312\\
+ -010312&-031312&+011312\\
+ +010323&+031323&-011323\\
+ -010223&-021223&+011223
+\end{array}
+\]
+For a direct enumeration take the two permutations of the lists
+$(01,02,03)$ and $(12,23,03)$. Retain a pair precisely when the
+first edge in each list forms a tree with the first two of the
+other. The common line of the two planes is the middle letter,
+and the sign is minus the product of the permutation signs.
+For example $03,02$ and $12,23$ span planes meeting in $23$,
+giving $+032312$. This rule uses only the graphic incidence
+relations of the complete graph on four vertices. Every tree has
+determinant $\pm1$ by removal of leaves and cycles give telescoping
+dependencies. In particular the table holds in every field
+characteristic. The signed count is one.
+
+For $h\ne0$ and $H=\ker h$, define $R_h:D\to\mathcal B$ by applying $s$, dropping
+words containing a line in $H$, then taking the vector of $h$-value one on each
+remaining line. Products map to linear combinations of basis shuffles, because the
+test on the lines does not depend on order. On a normalized $C$ only the word
+$010203$ survives, so $R_h C(v_1,v_2,v_3)=(v_1,v_2,v_3)$. By normalized generation,
+\[
+                       fR_h z\equiv z\pmod M\quad(z\in D).       \tag{2}
+\]
+Here the congruence modulo products is essential.
+
+\subsection{Relations in first homology}\label{sec:relations}
+Write $K_0=\ker f$, $K=f^{-1}M$. Since the ordered bases form a free transitive
+$G$-set, $\mathcal B$ is regular. Over either ring $f_G$ is an isomorphism, since its
+target is cyclic and the invariant flag pairing takes value one on $C$.
+The homology sequence of $0\to K_0\to\mathcal B\to D\to0$
+therefore identifies $(K_0)_G$ with $H_1(G;D)$.
+With $k$ coefficients, from $0\to K_0\to K\to M\to0$ and Lemma~\ref{lem:prod}, we get
+\[
+                 0\longrightarrow W\longrightarrow K_G
+                  \longrightarrow M_G\longrightarrow0 .       \tag{3}
+\]
+The formal shuffle $S=(a,b,c)+(b,a,c)+(b,c,a)$ maps to the
+generator of $M_G$ by the first shuffle identity. All such shuffles are translates.
+Therefore $W$ maps isomorphically onto $K_G/\langle[S]\rangle_k$. We use this
+identification below. More explicitly, if $\pi:K_G\to M_G$ is normalized by
+$\pi[S]=1$, then $z\mapsto z-\pi(z)[S]$ identifies the quotient with the kernel in
+(3). This uses the product generator and works at three even though the augmentation
+of $S$ vanishes there.
+
+For a nonzero triple $x=(x_1,x_2,x_3)$ define
+\[
+ X(x)= [(v_1,v_2,v_3)-R_h C(v_1,v_2,v_3)]\ \in K_G/\langle[S]\rangle_k,
+                     \qquad h(v_i)=x_i .
+\]
+Equation (2) justifies membership and equivariance makes the value independent of the
+chosen basis. For any fixed nonzero $h$, the linear evaluation sending a basis to
+$X(h(v_1),h(v_2),h(v_3))$ restricts on $K$ to the quotient map. Indeed the sum of the
+correction terms is $R_h f(z)$ for $z\in K$, a sum of shuffles. It follows that these
+symbols generate $W$, that they satisfy
+\[
+              X(a,b,c)+X(b,a,c)+X(b,c,a)=0,                  \tag{4}
+\]
+and that, setting $x_0=y_0=0$, any two nonzero triples satisfy
+\[
+ X(x)-X(y)=
+ \sum_{T\in\mathcal T}\epsilon_T
+ X\left(\left(\frac{x_j-x_i}{y_j-y_i}\right)_{ij\in T}\right).     \tag{5}
+\]
+Drop any word with a zero denominator. The remaining arguments cannot be identically
+zero since the tree is connected. To obtain (5), evaluate the representative defining
+$X(y)$ using the functional with values $x$. This provides all the relations needed
+here. No assertion that they give a complete presentation is required.
+
+\begin{lemma}\label{lem:generic}
+Call $x$ generic if $0,x_1,x_2,x_3$ are pairwise distinct.
+For such $x$ the defining representative of $X(x)$ in $K_G$
+already belongs to the subspace $W$ in (3). These $X(x)$ span $W$.
+\end{lemma}
+\begin{proof}
+Work first over $\mathbb Z$. The map $M_G\to D_G$ is multiplication by three in the
+above generators, by the shuffle formula, and hence injective over $\mathbb Z$. The
+representative has augmentation zero by the signed count of the 15 terms. Its image
+in $M_G$ is therefore zero integrally. Reduce that equality to $k$. This argument
+also works at $\ell=3$, where trying to infer the same thing directly from
+multiplication by three would fail. Only the equality in product coinvariants is
+reduced.
+We need no assertion that tensoring preserves a kernel.
+
+Given $y$, choose $x$ with distinct entries including $x_0$, such that all edge
+ratios with nonzero denominator are nonzero and distinct for distinct unoriented
+edges. This avoids finitely many proper hyperplanes in $F^3$. Equation (5) then
+expresses $X(y)$ via generic triples.
+The linear forms of distinct unoriented edges are nonproportional,
+even in field characteristic two.
+\end{proof}
+
+\section{Vanishing in rank three}\label{sec:vanish}
+\begin{prop}\label{prop:zero}
+For every algebraically closed field $F$ of characteristic different
+from $\ell$ one has $H_1(G_3;D(F^3))=0$ over $k$.
+\end{prop}
+\subsection{Dihedral symmetry}
+
+Use $y=(t,t,t)$ in (5) for $t\ne0$. Only the first word survives, so
+$X(x)-X(t,t,t)=X(x/t)$. Thus $t\mapsto X(t,t,t)$ is a homomorphism from $F^\times$ to
+the additive group of a $k$-space. It is zero by divisibility. This proves scaling
+invariance and $X(1,1,1)=0$ without dividing by three.
+
+Set $Y(x_0,x_1,x_2,x_3)=X(x_1-x_0,x_2-x_0,x_3-x_0)$ for nonconstant quadruples. It is
+translation and scaling invariant. At $y=(0,0,1)$ only the word $031323$ survives,
+giving
+\[
+ Y(x_0,x_1,x_2,x_3)-Y(x_3,x_0,x_1,x_2)=X(0,0,1).
+\]
+
+The cyclic argument of \cite[\S3]{Aoki} over $\mathbb Q$ sums
+four rotations. If $\ell\ne2$ this still kills the constant.
+When $\ell=2$ the field $F$ has a primitive fourth root $\iota$.
+For $(1,\iota,-1,-\iota)$ rotation is multiplication by $-\iota$,
+so scaling kills the constant in this case as well. Subtracting
+(4) for $(a,b,c)$ and $(c,b,a)$ gives $X(a,b,c)=X(c,b,a)$.
+Thus $Y$ has dihedral symmetry and vanishes if three entries coincide.
+
+\subsection{The ordered lift of duality}
+
+We give the rank-three dual calculation in detail because the lift to the ordered presentation matters. On $\mathcal B$ lift $\DD$ by
+\[
+           (v_1,v_2,v_3)\longmapsto
+           (v^1+v^2+v^3,v^1+v^2,v^1)
+\]
+for the dual basis $v^1,v^2,v^3$. The formula for $C$ shows that this intertwines $f$
+with $\DD$, after reversing the order of both apartments. Indeed the dual of
+$(v_1-v_2,v_2-v_3,v_3)$ is
+$(v^1,v^1+v^2,v^1+v^2+v^3)$ and the two reversals cancel in sign. It is equivariant
+for the inverse transpose automorphism. It preserves $K_0$ and $K$ since dualizing
+and interchanging factors sends a product to a product. The resulting action on
+$(K_0)_G$ is the one on $W$ by naturality. We only use it on the subspace of (3),
+without assuming it preserves the chosen shuffle splitting.
+
+For a generic $x$, Lemma~\ref{lem:generic} permits us to apply the lift to its
+defining representative in $K_G$. Evaluate the transformed expression by the
+functional on the dual space given by $v_1$. The initial basis contributes
+$X(1,1,1)=0$. To check the remaining terms, for each word $T$ let $d_r=v_j-v_i$ be
+its ordered edge vectors, $b_r=h(d_r)$ and $\lambda_r$ the coordinates of $v_1$ in
+the basis $d_1,d_2,d_3$. The basis sent through the lift was $(d_r/b_r)_r$. Its
+evaluated image is therefore
+\[
+              (x_1,\lambda_1 b_1+\lambda_2 b_2,\lambda_1 b_1).
+\]
+In the free abelian group on triples of linear forms, the signed sum of these
+evaluated words is just the single word $(x_1,x_2,x_3)$. Write $a=x_1,b=x_2,c=x_3$.
+The first coordinate is always $a$.
+
+\begin{center}
+\small
+\begin{tabular}{ccc}
+\toprule
+Pair & Positive words & Negative words\\
+\midrule
+$(a,a)$ & $010203,\ 011312,\ 010323,\ 011223$ & $011203,\ 010312,\ 011323,\ 010223$\\
+$(a,b)$ & $021203$ & $021223$\\
+$(b,b)$ & $020312$ & $022312$\\
+$(a,c)$ & $031323$ & $031312$\\
+$(b,c)$ & $032312$ & \textemdash\\
+\bottomrule
+\end{tabular}
+\end{center}
+The coefficients $\lambda_r$ give the oriented path from $0$ to $1$
+in the tree. For the sole unpaired word that path is
+$0\to3\to2\to1$, with successive sums $c,b,a$.
+The table groups terms before using any relations on $X$. Equivalently it is the
+rank-three calculation of \cite[Lemma~8.7]{KRS}. The minus sign in the defining
+representative now gives $\DD X(x)=-X(x)$. Generic generation and (1) imply $2W=0$,
+so $W=0$ for every odd prime.
+
+\subsection{The square identity at two}
+The following argument uses characteristic two in the \emph{coefficient space}. All ratios are computed in the original field $F$.
+
+Write $L_3(t)=X(0,t,1)$ for $t\ne0$. The dihedral symmetries imply $L_3(t)=L_3(1/t)$, $X(u,v,0)=X(0,u,v)=L_3(u/v)$ for nonzero $u,v$, and
+\[
+             X(u,0,v)=0
+\]
+by the shuffle $X(u,0,v)+X(0,u,v)+X(0,v,u)=0$. When just one of $u,v$ vanishes this
+follows instead from the triple-equality case. For clarity, $L_3(t)$ is attached to
+the quadruple $(0,0,t,1)$. Reflection followed by rotation gives $(0,0,1,t)$, which
+gives the asserted inversion by scaling.
+
+For $y=(1,b,0)$, $b\ne0,1$, the six words omitting $03$ survive
+in (5). For $x=(1,a,a)$ set $r=1-a$, $v=(a-1)/(b-1)$ and $w=a/b$.
+The first value column records this substitution. For $c\ne0,1$
+write $B=1/(1-c)$, $Y_0=-1/c$. The next two columns use
+\[
+ (x,y)=((1,0,1),(1,c,0)),\qquad
+ (x,y)=((1,1-B,1-B),(1,B,0)),
+\]
+respectively. All signs agree in $k$.
+\begin{equation*}
+\begin{array}{c|ccc}
+ \text{word}&\text{general}&\text{first}&\text{second}\\ \hline
+ 022312&(w,0,v)&(0,Y_0,B)&(-c,0,Y_0)\\
+ 011312&(1,r,v)&(1,0,B)&(1,B,Y_0)\\
+ 011323&(1,r,0)&(1,0,Y_0)&(1,B,0)\\
+ 010223&(1,w,0)&(1,0,Y_0)&(1,-c,0)\\
+ 021223&(w,v,0)&(0,B,Y_0)&(-c,Y_0,0)\\
+ 011223&(1,v,0)&(1,B,Y_0)&(1,Y_0,0)
+\end{array}
+\end{equation*}
+For any generic $(1,r,v)$ take $a=1-r$ and $b=1-r/v$.
+Then $b\ne0,1$, and only the second word can be generic.
+Both symbols on the left of (5) have repetitions. Opposite
+repeated entries give zero by the shuffle above, and adjacent
+repetitions reduce to $L_3$ by rotation, translation and scaling
+unless three entries coincide. Thus the $L_3(t)$ generate $W$.
+
+In the first specialization the two initial-zero terms cancel
+by inversion and the middle-zero terms vanish. Hence
+\[
+                         X(1,B,Y_0)=L_3(c).
+\]
+In the second specialization $(r,v,w)=(B,Y_0,-c)$.
+Since $(1-B)/(-B)=c$, equation (5) becomes
+\[
+ L_3(c)+L_3(B)=X(1,B,Y_0)+L_3(B)+L_3(-c)+L_3(c^2)+L_3(Y_0).
+\]
+The common ordered term occurs in different slots. Cancelling it
+and using $L_3(-c)=L_3(Y_0)$ leaves
+\[
+                         L_3(c^2)=0 \qquad(c\ne0,1).
+\]
+Every unit is such a square, including $1$ by taking $c=-1$.
+This proves Proposition~\ref{prop:zero}.\hfill$\square$
+
+\subsection{Proof of Theorem~\ref{thm:four}}
+Propositions~\ref{prop:flag} and~\ref{prop:zero} give $V=0$.
+Section~\ref{sec:input} now proves the two assertions for the complex
+linear groups. The central covering $\SL_2\to\PSL_2$ classifies
+compatible fibrations over $K(C_2,2)$ with fibers the two classifying
+spaces of $\SL_2$. Their fiber comparison cone vanishes through five
+by the degree-four isomorphism and Milnor's finite-coefficient
+surjectivity in degree five. Lemma~\ref{lem:cone} gives comparison
+through four for $\PSL_2(\CC)$ with target $BSO(3)$, also at two.
+
+For an explicit generator of $H_4(\SL_2(\CC))$, use normalized bars, omitting
+identity slots. Let $g=\operatorname{diag}(\zeta,\zeta^{-1})$ for a primitive
+$\ell$-th root. In the inhomogeneous bar complex take
+\[
+       Z_4=\sum_{0\le i,j<\ell}[g^i\mid g\mid g^j\mid g].
+\]
+The integral boundary is $\ell\sum_j[g\mid g^j\mid g]$ by telescoping the two pairs
+of consecutive faces. On the cyclic subgroup the first Chern class of the defining
+character is represented, up to generator convention, by the carry
+$u(i,j)=\lfloor(i+j)/\ell\rfloor$ for representatives between zero and $\ell-1$. This
+follows by lifting the character to $i/\ell$ in the exponential sequence. Hence the
+restriction of $c_2$ of the pair of inverse characters is $-u^2$ and its value on
+$Z_4$ is $-1$ modulo $\ell$. This detects the usual class, including at two when $g$
+is central. The vanishing of $V$ shows that this class spans.
+
+By \cite[Corollary~8.20(a)]{Dup}, $H_3(\SL_2(\CC);\ZZ)$ is the sum
+of a rational vector space and $\mathbb Q/\ZZ$. Thus in the universal
+coefficient sequence for $F=\CC$,
+\[
+ 0\to H_4(S_2;\mathbb Z)/\ell\to H_4(S_2;k)
+   \to H_3(S_2;\mathbb Z)[\ell]\to0
+\]
+the last two terms both have dimension one. Thus the integral fourth homology is
+divisible. This does not decide its $\ell$-torsion, which enters the next
+degree.\hfill$\square$
+
+\section{From the rank-three calculation to stability}\label{sec:slope}
+A vanishing theorem for one group pair would not by itself improve
+the slope. We use the stronger conclusion of Proposition~\ref{prop:zero}
+in the derived indecomposables of the rank-graded algebra.
+
+\subsection{Three degrees of the obstruction}
+Work in nonnegatively rank-graded simplicial $k$-modules, with
+the nonunital little-cubes operads of \cite{Cell,GL}. Use cofibrant
+models and normalized chains for homology. Let $R$ be the reduced
+$E_\infty$-algebra obtained by linearizing the groupoid of finite
+dimensional $F$-vector spaces and isomorphisms under direct sum
+and discarding rank zero. Thus $R(m)\simeq k[BG_m]$ for $m>0$.
+The rank augmentation $R\to N$ has target $N(m)=k$ in positive
+ranks with its usual multiplication. Both rank-zero parts vanish
+before adjoining units. Write $H^{E_j}_{m,d}$ for homology of
+derived indecomposables in rank $m$ and degree $d$, using the cone
+of the induced map for a pair.
+
+The field is infinite and satisfies the Nesterenko--Suslin
+hypothesis of \cite[Definition~5.12 and Proposition~5.15]{GL}.
+In particular units with all nonempty partial sums invertible can
+be chosen successively by avoiding finitely many values. By
+\cite[Theorem~6.5, (6.2) and Lemma~6.10]{GL}, for $m>0$,
+\[
+\begin{aligned}
+ H^{E_2}_{m,d}(R)&\cong H_{d-2m+2}(G_m;D(F^m)),\\
+ H^{E_2}_{m,d}(N)&=0 \quad(d\ne 2m-2),\\
+ H^{E_2}_{m,2m-2}(R)&\xrightarrow{\sim} H^{E_2}_{m,2m-2}(N)\cong k .
+\end{aligned}
+\]
+For $N$ the first bar gives an exterior generator of rank and
+degree one. Its bar gives one divided power in rank $m$ and degree
+$2m$, before desuspending twice. The integral bottom isomorphism
+passes to $k$ since homology below it vanishes.
+
+Put $s=2m-2$. The bottom isomorphism gives vanishing for the
+pair through $s$, and injectivity at $s$ gives vanishing at $s+1$.
+The next boundary is an isomorphism
+\[
+ H^{E_2}_{m,s+2}(N,R)\xrightarrow{\sim} H^{E_2}_{m,s+1}(R)
+ \cong H_1(G_m;D(F^m)).
+\]
+For $m=1,2,3$ the last group vanishes by divisibility of units,
+Proposition~\ref{prop:flag} and Proposition~\ref{prop:zero},
+respectively. In rank three the identifications are
+\[
+ \underbrace{H^{E_2}_{3,6}(N,R)}_{\text{relative algebra}}
+ \cong \underbrace{H^{E_2}_{3,5}(R)}_{\text{absolute algebra}}
+ \cong W\cong V\cong
+ \underbrace{H_5(G_3,G_2;k)}_{\text{group pair}} .
+\]
+It is the vanishing in relative algebra degree six that raises the
+first possible rank-three cell degree to seven.
+
+\subsection{Connectivity and cells}
+Put $\rho(m)=2m$ and $\lambda(m)=2m+\mathbf 1_{\{1,2,3\}}(m)$
+for positive $m$, with $\rho(0)=0$ and $\lambda(0)=+\infty$.
+The hypotheses of \cite[Proposition~14.5]{Cell} at starting operad
+index $2$ are exactly the absolute bounds
+\[
+ H^{E_2}_{m,d}(R)=H^{E_2}_{m,d}(N)=0\quad(d<\rho(m)-2)
+\]
+and the relative bound $H^{E_2}_{m,d}(N,R)=0$ for $d<\lambda(m)$,
+together with the convolution inequalities. For each $a,b\ge0$,
+\[
+ \rho(a)+\rho(b)=\rho(a+b),\qquad
+ \rho(a)+\lambda(b)\ge\lambda(a+b).
+\]
+Indeed the extra unit in positive rank can only be lost as rank
+increases. The proposition preserves the relative bound at each
+larger finite operad index. The natural homotopy colimit of derived
+indecomposables in \cite[Theorem~13.24]{Cell} commutes with the
+cofiber, and filtered homology gives
+\[
+ H^{E_\infty}_{m,d}(N,R)=0\qquad(d<\lambda(m)).
+\]
+
+Apply relative CW approximation \cite[Theorem~11.21]{Cell}.
+The rank category is Artinian under proper decomposition, the
+augmented nonunitary operad is connective and $\Sigma$-cofibrant
+with unary augmentation an isomorphism on $H_0$, and simplicial
+$k$-modules satisfy the Hurewicz axiom
+\cite[Lemma~11.16 and Axiom~11.19]{Cell}. The two algebras are
+reduced and connective. We obtain $R\to C\xrightarrow{\sim}N$
+with cells of bidegrees $(m_\alpha,d_\alpha)$ satisfying
+\[
+ d_\alpha\ge\lambda(m_\alpha),\qquad d_\alpha-1\ge 7m_\alpha/4 .
+\]
+The second inequality holds since $2m-1\ge7m/4$ for $m\ge4$.
+There are no rank-zero relative cells.
+
+\subsection{Proof of Theorem~\ref{thm:range}}
+Adjoin units and write $R/\sigma$ for the module cofiber of
+multiplication by the rank-one generator, and similarly for $C,N$.
+In positive rank $H_{m,d}(R/\sigma)=H_d(G_m,G_{m-1};k)$,
+whereas $H_{*,*}(N/\sigma)$ consists of the unit at $(0,0)$.
+The skeletal filtration of $C/\sigma$ gives, as in
+\cite[proof of Theorem~9.9]{GL},
+\[
+ E^1_{m,p,q}=H_{m,p+q,p}\left((R/\sigma)[0]\otimes E_\infty^+
+   \left(\bigoplus_\alpha S^{m_\alpha,d_\alpha,d_\alpha}\right)\right)
+ \ \Longrightarrow\ H_{m,p+q}(N/\sigma).
+\]
+The sphere indices are rank, degree and filtration. In positive
+filtration a term in the free factor uses $t\ge1$ cells and has
+\[
+ m''=\sum_{j=1}^t m_j,\qquad p=\sum_{j=1}^t d_j,\qquad
+ d''=p+u\ge t+7m''/4,\quad u\ge0 .
+\]
+Indeed homotopy orbits add only nonnegative degrees. This is a
+first-quadrant filtration, finite in each total degree.
+
+Choose a nonzero positive-rank class of $H_{m,d}(R/\sigma)$
+with $4d<7m$ and $d$ least, if one exists. In filtration zero it
+has no exit and cannot survive. A differential hitting it must
+come from a nonzero first-page term at $(m,r,d-r+1)$ with $r>0$.
+Over $k$ the remaining factor has rank $m'=m-m''$ and degree
+\[
+ d'=d+1-d''<7m'/4,\qquad d'<d .
+\]
+This is excluded by minimality for $m'>0$, and by negative degree
+for $m'=0$. This proves the general linear assertion.
+
+For $m\ge2$ compare determinant fibrations under stabilization
+over $BF^\times$. The cone action is trivial by Section~\ref{sec:input},
+so Lemma~\ref{lem:cone} gives the special linear assertion.
+For $m=1$ both special linear groups are trivial. Relative vanishing
+at $i,i+1$ now identifies rank $n$ with stable rank whenever
+$4(i+1)<7(n+1)$. For $\CC$ the next missing topological Chern
+class has degree $2(n+1)$, so Suslin's stable comparison proves
+the general linear comparison in this range.
+
+For the special linear comparison pull back the topological
+determinant fibration to $B(\CC^\times)^\delta$. The pullback maps
+by a homology isomorphism to the original total space by Milnor's
+torus comparison and simple connectivity of the topological base.
+Over the common base the absolute fiber actions are trivial.
+Milnor's finite-coefficient surjectivity on both fibers and totals
+identifies the cone coefficients with shifted kernels and supplies
+surjectivity one degree beyond the asserted range.
+Lemma~\ref{lem:cone} therefore gives the special linear comparison.
+Finally apply coefficient exact sequences along a composition series
+of a finite abelian group, to relative chains and to comparison
+cones through the extra degree, also for Theorem~\ref{thm:four}.
+\hfill$\square$
+
+\section{Field extensions and finite support}\label{sec:field}
+\subsection{Comparison by change of field}
+We first check that stable special linear homology has the same
+rigidity as stable general linear homology. For any inclusion
+$K\subset L$ in Section~\ref{sec:torus}, pull the stable determinant
+fibration over $BL^\times$ back to $BK^\times$. The map of the
+pullback to the original total space is a homology equivalence by
+torus invariance and trivial fiber action. The map from the
+determinant fibration for $K$ to the pullback is now a homology
+equivalence on totals by stable rigidity. Its fiber cone has
+trivial action by Section~\ref{sec:input}, so Lemma~\ref{lem:cone}
+gives the desired isomorphism on fibers.
+
+For $H=\GL_n,\SL_n$ we can now stabilize at both ends of every
+field inclusion. By Theorem~\ref{thm:range} the bottom arrow in
+the natural square
+\[
+\begin{array}{ccc}
+ H^i_{\et}(BH_L;k)&\longrightarrow&H^i_{\et}(BH_K;k)\\
+ \downarrow &&\downarrow\\
+ H^i(H(L);k)&\longrightarrow&H^i(H(K);k)
+\end{array}
+\]
+is an isomorphism in the claimed range, by duality over $k$.
+The top arrow is an isomorphism by algebraically closed base
+change with invertible torsion at each simplicial level $H^s$
+and first-quadrant convergence. Over $\CC$ the vertical map agrees
+with Lie comparison in cohomology by complex comparison at each
+level. Over $\overline{\FF}_p$ it is the finite-closure comparison
+of Section~\ref{sec:torus}. The same span or inclusion as there
+proves the first assertion of Theorem~\ref{thm:fields}.
+
+\subsection{A uniform filling bound}
+Following the isoperimetric approach of Beke \cite{Bek}, we use a
+common finite set of cycles to keep track of classes when the field
+characteristic varies. Fix $H,\ell,i,s$ as in Theorem~\ref{thm:fields}.
+Choose a primitive $\ell$-th root in each field. In the diagonal
+torus take $E=(C_\ell)^r$, where $r=n$ for $\GL_n$ and $r=n-1$
+for $\SL_n$ with the final coordinate prescribed by determinant one.
+
+In degree $i$ the restriction to $E$ is injective with image
+independent of the field. Indeed the Chern classes restrict to
+elementary symmetric functions of the polynomial generators
+$t_j$ of Section~\ref{sec:torus}. For $\SL_n$ set
+$t_n=-\sum_{j<n}t_j$. The polynomials $e_2,\ldots,e_n$ remain
+algebraically independent since the ring in the $n-1$ independent
+variables is integral over their subalgebra, by the monic polynomial
+with roots $t_1,\ldots,t_n$. The same proof retains $e_1$ for
+$\GL_n$. Changing the root rescales homogeneous generators by units.
+Dualizing in this degree, choose bar cycles in the fixed abstract
+group $E$ pairing dually with a basis of the image. They map to a
+homology basis in every field, possibly the empty basis.
+
+If the asserted bound failed, choose for each $j$ a boundary $b_j$
+of support at most $s$ with no filling of support at most $j$.
+Take a nonprincipal ultraproduct over $j$. Its field is algebraically
+closed of characteristic different from $\ell$, and its specified
+root still has order $\ell$. Padded lists of terms give a cycle $b$,
+since the boundary equation is a finite pattern of face equalities
+and cancellations. Subtract from $b$ a linear combination of the
+chosen cycles representing its class, and choose one finite filling
+of the difference. This single finite equation holds on a set in
+the ultrafilter. There every $b_j$ was a boundary, so independence
+forces all coefficients in the combination to vanish. The fixed
+length of the filling is then a contradiction for large $j$.
+This proves Theorem~\ref{thm:fields}. The bound is existential and
+does not require a filling inside any prescribed finite subfield.
+\hfill$\square$
+
+\section{Ordered configurations on the projective line}\label{sec:orbits}
+Write $X(S)$ for the integral chain complex of ordered injective
+words on a set $S$, with length $p+1$ in degree $p$ and alternating
+deletion boundary. It is unaugmented unless otherwise specified.
+Set
+\[
+ C_\bullet(K)=X(\mathbb P^1(K))_{\PGL_2(K)} .
+\]
+Only the projective action is divided out. Permuting the letters
+does not impose a sign relation.
+
+\begin{cor}\label{cor:orbit}
+For every prime $\ell$, $H_4(C_\bullet(\CC);k)=0$. In particular
+$H_4(C_\bullet(\CC);\ZZ)$ is divisible.
+\end{cor}
+\begin{proof}
+Before passing to orbits the augmented complex is exact, since
+one may prepend a new point to any finite cycle. In the orbit
+complex $C=C_\bullet(\CC)$ there is one generator in each of
+degrees zero, one and two. The first three differentials are
+$d_1=0,d_2=1,d_3=0$. Normalizing the first three points to
+$\infty,0,1$, the boundary of $(\infty,0,1,a,b)$ is
+\[
+ [a(b-1)/(b(a-1))]-[(b-1)/(a-1)]+[b/a]-[b]+[a].
+\]
+Map each $[t]$ to the pre-Bloch symbol $[t^{-1}]$. Reading the
+terms in reverse order gives, for $x=1/a,\ y=1/b$,
+\[
+ [x]-[y]+[y/x]-[(1-x^{-1})/(1-y^{-1})]+[(1-x)/(1-y)] .
+\]
+The substitution is invertible on admissible pairs. Thus it
+identifies the presentations without dividing by two or imposing
+any symmetry relation. Thus $H_3(C;\ZZ)$ is the pre-Bloch group.
+It is uniquely divisible over $\CC$. Indeed the Bloch group is a
+rational vector space \cite[Theorem~8.19 and Corollary~8.20]{Dup}.
+In the pre-Bloch exact sequence \cite[proof of Corollary~9.11]{GL}
+the quotient by the Bloch group is the kernel of
+$\widetilde{\bigwedge}^2\CC^\times\to K_2^M(\CC)$.
+Both terms are rational vector spaces. In the antisymmetric tensor
+quotient, torsion tensored with a divisible group vanishes and
+the flip relations span a rational subspace. For the second term
+use unique divisibility of Milnor $K_2$ over $\CC$.
+Consequently $H_3(C;k)=0$ by universal coefficients since
+$H_2(C;\ZZ)=0$.
+
+Apply the equivariant homology spectral sequence to the complex
+before orbits for $G=\PGL_2(\CC)=\PSL_2(\CC)$. It converges to
+$H_*(G;k)$ and $E^2_{p,0}=H_p(C;k)$. In positive vertical degree
+only columns zero and one occur, from a Borel subgroup and a torus.
+Triple stabilizers are trivial for $G$. For $\SL_2$ they would
+contain the center in every column, which matters at two.
+The unipotent radical is acyclic. Thus in row $2j>0$ we have
+$k\leftarrow k$ with map $(-1)^j-1$ up to sign, since exchanging
+the pair induces inversion. Positive odd rows vanish.
+
+The torus is parametrized by the ratio of the diagonal entries,
+the primitive rotation coordinate on the compact $SO(3)$ torus.
+Hence $p_1$ at odd primes and $w_2^2$ at two restrict to the
+square of the Euler class with the indicated coefficients.
+The edge $E^2_{0,4}=k$ survives by naturality and torus comparison,
+so even a $d_5$ from $(5,0)$ cannot kill it.
+
+There is no incoming differential to $(4,0)$. Its only possible
+exit after the first page is $d_3$ to $(1,2)$. At odd primes that
+target is zero. At two it is the only nonzero term of total degree
+three on page two, since $H_3(C;k)=0$. By Theorem~\ref{thm:four}
+and $H^*(BSO(3);\FF_2)=\FF_2[w_2,w_3]$, the abutment in degree
+three has dimension one. Thus $(1,2)$ must survive and $d_3=0$.
+The abutment in degree four has dimension one at every prime,
+already accounted for by $(0,4)$. Hence $H_4(C;k)=0$.
+The integral quotient $H_4(C;\ZZ)/\ell$ injects into this group,
+and the other universal coefficient term $H_3(C;\ZZ)[\ell]$
+also vanishes.
+\end{proof}
+
+ For the discrete compact
+group $SU(2)$ the classical computation gives rational $H_2$ and
+a rational summand plus $\mathbb Q/\ZZ$ in $H_3$
+\cite[Corollaries~9.18--9.19]{Dup}. Thus both contributions to
+mod-$\ell$ homology in degree three vanish. The argument for the
+complex group in degree four uses its own stabilization kernel,
+and does not transfer to the compact form by deformation retraction
+after discretization.
+
+\appendix
+\section{Menet's cycle after extension of scalars}\label{app:cycle}
+The preceding result is compatible with torsion one degree higher.
+Here we compute the image of the particular witness $Z_{c_3}$ of
+Menet \cite{Men}. We give the chain model because the fate of a
+detecting character alone does not determine the image of a cycle.
+
+\begin{prop}
+Under $\mathbb Q(\zeta_3)\hookrightarrow\CC$, Menet's class maps
+to an element of exact order three in $H_5(C_\bullet(\CC);\ZZ)$.
+Its image in $H_5(C_\bullet(\CC);\FF_3)$ is zero.
+\end{prop}
+\begin{proof}
+Write $\omega=\zeta_3$. Label the points of $S$ by $0,\ldots,7$
+in the order
+\[
+ (\infty,0,1,\omega,\omega^2,-1,-\omega,-\omega^2).
+\]
+Let $D$ be the group of order twelve generated by multiplication
+by $\omega$, negation and inversion, and $A=C_3$ the subgroup
+generated by the first operation. In $X(S)_D$ put
+\[
+ B=(0124+0243-2310-2340)\operatorname{Alt}(567),\qquad
+ z=\partial B/3 ,
+\]
+where juxtaposition concatenates words and $\operatorname{Alt}$
+sums the six signed permutations. To check the division, delete
+each letter with its sign and replace each face by the least
+lexicographic translate under $D$. The result has $36$ coefficients
+of magnitude three. Thus $z$ is an integral cycle, since the orbit
+chains are free abelian. For identification with \cite{Men}, send
+the initial three points $a,b,c$ to $\infty,0,1$ by
+\[
+ x\longmapsto \frac{(x-b)(c-a)}{(x-a)(c-b)}
+\]
+with the usual conventions at infinity. Applied to the tails this
+gives exactly the $24$ and $36$ signed entries of $F_{c_3}$ and
+$Z_{c_3}$, respectively. These finite calculations are reproduced
+in the accompanying program.
+
+\smallskip\noindent\emph{Transfer.}
+Sum the translates over $A\backslash D$ to obtain a chain map
+$T:X(S)_D\to X(S)_A$. Projection back multiplies by four.
+For a six-letter word containing labels $0,1$ in that order at
+positions $i<j$ counted from zero, delete those two letters and
+replace each remaining $x$ by $[x-2]_3$, where $[\,\cdot\,]_3$
+takes representatives in $\{0,1,2\}$. Denote the resulting residues
+by $a,b,c,d$. Assign the word the value
+\[
+ (-1)^{i+j-1}[b-a]_3
+ \left\lfloor\frac{[c-b]_3+[d-c]_3}{3}\right\rfloor
+ \pmod 3 ,
+\]
+and assign zero to all other words. This is $A$-invariant since
+rotation shifts all residues equally. It is a cocycle. Moving
+the two fixed labels to the front accounts for the sign,
+and the remaining factors give the homogeneous cup product of
+the character and the carry cocycle. Deletions of fixed letters
+give zero and the free deletions give the cup cocycle identity.
+On the translates of the chosen least representatives of $z$ by
+identity, inversion, negation and their product, the integer sums
+before reduction are $-2,-2,-2,-2$. Thus $Tz$ represents a nonzero
+class both integrally and modulo three.
+
+\smallskip\noindent\emph{A natural shift.}
+Suppose a cyclic group $A$ acts on a finite set $S$ of at least
+eight points, with two fixed points and all other orbits free.
+Let $P$ be the subcomplex of words supported on the fixed pair.
+It is a circle with two directed edges and trivial action.
+Write $H_i^A$ for equivariant hyperhomology. All chains of
+$X(S)/P$ are free $A$-modules. Also the augmented $X(S)$ is exact
+through degree $|S|-2$. Indeed let $h_x$ prepend $x$ if absent
+and be zero otherwise. The map $1-\partial h_x-h_x\partial$ kills
+words missing $x$ and otherwise preserves their support. Composing
+over all labels kills every word shorter than $|S|$, by a map
+homotopic to the identity.
+
+Thus augmentation identifies $H_i^A(X(S))$ with $H_i(A)$ through
+degree five. The map $H_i^A(P)=H_i(A)\oplus H_{i-1}(A)\to H_i^A(X(S))$
+is projection in these degrees. For $R=\ZZ,\FF_3$ the relative
+boundary therefore gives natural isomorphisms
+\[
+ H_5(X(S)_A;R)\cong H_5^A(X(S)/P;R)
+ \xrightarrow{\sim} H_3(A;R),
+\]
+using the circle summand in $H_4^A(P;R)$. Its circle generator is
+the sum of the two directed edges. These maps are compatible with
+inclusions preserving the fixed pair.
+
+\smallskip\noindent\emph{Reduction modulo three.}
+Enlarge $A$ to the scalars $C_9$ and $S$ to
+$\{0,\infty\}\cup\mu_{18}$. The map on mod-three $H_3$ is zero,
+since dually the degree-three generator is the product of a character
+and a degree-two class, and the character vanishes on cubes.
+By the shift, $Tz$ dies in the larger orbit complex. Projecting
+to all projective orbits kills $4[Z_{c_3}]$ modulo three.
+
+\smallskip\noindent\emph{Integral persistence.}
+Put $X'=X(\mathbb P^1(\CC))$, $G=\PGL_2(\CC)$, and let $P'$ consist
+of all words of lengths one and two. The quotient $X'/P'$ has free
+$G$-chains. Map the preceding pair into this pair, take the
+equivariant relative boundary and project to the length-two column.
+The target is
+\[
+ H_3(G;\ZZ[\text{ordered distinct pairs}])\cong H_3(\CC^\times;\ZZ).
+\]
+By naturality the two directed edges give the inclusion
+$A\hookrightarrow\CC^\times$ and its inverse with equal signs,
+since exchanging the fixed points inverts the torus. Inversion
+acts by $+1$ on integral $H_3(C_3)$, dually to its action on the
+square of the degree-two character class. The composite is thus
+twice the inclusion on $H_3(A;\ZZ)$.
+
+This inclusion is injective. For $C_m\subset C_n$ with $m\mid n$,
+restriction in integral $H^4$ sends a squared character generator
+to a generator. The natural identification of this cohomology
+with the $\mathbb Q/\ZZ$-dual of $H_3$ gives injectivity on $H_3$.
+Pass to the filtered union $\mu_\infty$, which splits off
+$\CC^\times$ as an abelian group by divisibility. The nonzero
+transfer class in $H_3(C_3;\ZZ)$ therefore has nonzero image
+under the composite. The class in the full orbit complex is
+$4[Z_{c_3}]$, and $3[Z_{c_3}]=0$ by the displayed chain $B$.
+This proves the assertion.
+\end{proof}
+
+\section{Scope of the finite checks}\label{app:checks}
+The companion program expands the chambers, computes the signed
+tree list in two ways and checks the ordered duality table. It
+checks the six-term specializations by polynomial cross multiplication
+over $\ZZ[t,u]$, cancelling the shared ordered term before reducing
+repeated entries. It also tests $c=-1$ separately.
+The following ranks are obtained by signed mergers of consecutive
+rows and columns in the intersection matrices of Section~\ref{sec:flags}.
+The degree lists start at column zero.
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+Component & $\dim E^1$ & $\operatorname{rank} d_1$ & $\dim E^2$\\
+\midrule
+Rank two, one mark & $1,4,4$ & $0,1,3$ & $0,0,1$\\
+Rank three, one mark & $1,8,26,36,18$ & $0,1,7,19,17$ & $0,0,0,0,1$\\
+Rank three, two-block & $0,4,4,0,0$ & $0,0,3,0,0$ & $0,1,1,0,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last row a face is killed when its distinguished block
+grows. The program derives the graph from the surviving faces
+and tests that each vertex and its dual differ by an integral
+boundary. It checks the two normalized lists in Appendix~\ref{app:cycle}
+against fixed digests, the transfer evaluations and the cyclic
+bar calculation. Finite projective planes, finite groups and
+rank partitions supply additional tests. The passage to infinite
+fields, spectral sequence arguments, comparison theorems, cellular
+approximation and uniform support argument are mathematical parts
+of the proof outside the scope of these checks.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, selected the target problems, directed the investigation, and oversaw the verification and manuscript preparation. Computational proof exploration, verification scripts, and manuscript drafting were assisted by Antigravity and Codex; the authors take full responsibility for the mathematical correctness and exposition of the paper, and reviewed all proofs and statements during editing.
+
+\clearpage
+\begingroup
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{5pt}
+\setlength{\parskip}{0pt}
+\bibitem{Aoki} K. Aoki,
+\emph{The decomposition relations alone present the Goncharov Lie coalgebra},
+\arxiv{2609.02307}.
+\bibitem{Bek} T. Beke,
+\emph{Isoperimetric inequalities and the Friedlander--Milnor conjecture},
+J. Reine Angew. Math. \textbf{587} (2005), 27--47.
+\doi{10.1515/crll.2005.2005.587.27}.
+\bibitem{CRR} S. Charlton, D. Radchenko and D. Rudenko,
+\emph{Multiple polylogarithms and the Steinberg module},
+\arxiv{2505.02202}.
+\bibitem{Dup} J. L. Dupont,
+\href{https://webusers.imj-prg.fr/~julien.marche/Ref_GL_GT/Dupont_Scissors_congruences.pdf}{\emph{Scissors Congruences, Group Homology and Characteristic Classes}},
+Nankai Tracts in Mathematics \textbf{1}, World Scientific, 2001.
+\bibitem{FM} E. M. Friedlander and G. Mislin,
+\emph{Cohomology of classifying spaces of complex Lie groups and related discrete groups},
+Comment. Math. Helv. \textbf{59} (1984), 347--361. \doi{10.1007/BF02566356}.
+\bibitem{Cell} S. Galatius, A. Kupers and O. Randal-Williams,
+\emph{Cellular $E_k$-algebras},
+Ast\'erisque \textbf{460} (2025), x+299 pp.
+Numbering as in \arxiv{1805.07184}.
+\bibitem{GL} S. Galatius, A. Kupers and O. Randal-Williams,
+\emph{$E_\infty$-cells and general linear groups of infinite fields},
+Duke Math. J. \textbf{174} (2025), no.~14, 2927--3046.
+\doi{10.1215/00127094-2025-0005}. Numbering as in \arxiv{2005.05620}.
+\bibitem{KRS} A. Kupers, D. Rudenko and I. Sierra,
+\emph{The Goncharov Lie coalgebra of a field}, \arxiv{2606.23863}.
+\bibitem{Men} J. Menet,
+\emph{The Degree-4 Dupont-Sah Two-Obstruction Wall, an Exact Order-3
+Cycle over $\mathbb Q(\zeta_3)$, and a Torsion-Reduction Law in
+$E_2^{4,0}(\SL_2(F)^\delta;\FF_p)$},
+December 25, 2026. \doi{10.5281/zenodo.25618794}.
+\bibitem{Mil} J. Milnor,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/milnor7.pdf}{\emph{On the homology of Lie groups made discrete}},
+Comment. Math. Helv. \textbf{58} (1983), 72--85.
+\bibitem{Mir} B. Mirzaii,
+\emph{Homology of $\GL_n$ over algebraically closed fields},
+J. Lond. Math. Soc. (2) \textbf{76} (2007), no.~3, 605--621.
+\arxiv{math/0703337}.
+\bibitem{SusA} A. A. Suslin,
+\emph{On the $K$-theory of algebraically closed fields},
+Invent. Math. \textbf{73} (1983), no.~2, 241--245.
+\bibitem{SusL} A. A. Suslin,
+\emph{On the $K$-theory of local fields},
+J. Pure Appl. Algebra \textbf{34} (1984), nos.~2--3, 301--318.
+\end{thebibliography}
+\endgroup
+\end{document}
