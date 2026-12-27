@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
 \definecolor{ink}{RGB}{28,65,101}
 \usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={Sharp homological stability over algebraically closed fields and Friedlander--Milnor comparison},pdfauthor={Peiwei Wu and Qian Peng}}
+\hypersetup{pdftitle={Slope-two homological stability over fields and Friedlander--Milnor comparison},pdfauthor={Peiwei Wu and Qian Peng}}
 \newtheorem{mainthm}{Theorem}
 \renewcommand{\themainthm}{\Alph{mainthm}}
 \newtheorem{prop}{Proposition}[section]
@@ -25,25 +25,29 @@
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \clubpenalty=10000 \widowpenalty=10000
-\title{Sharp homological stability over algebraically closed fields and
+\title{Slope-two homological stability over fields and
 Friedlander--Milnor comparison}
-\author{Peiwei Wu and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
 \date{December 27, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For an algebraically closed field and any prime, the relative homology
-of consecutive general or special linear groups with prime field
-coefficients vanishes in degrees $d<2m$, where $m$ is the larger rank.
-This includes coefficients in the field characteristic. The top Chern
-class detects sharpness over $\CC$. The main step is the vanishing of
-first homology with coefficients in the tensor square of the Steinberg
-module. We lift products to ordered bases and compute variation in one
-variable by an integral identity for tensors of divisors. Over $\CC$
-we obtain Friedlander--Milnor comparison through degree $2n$ in rank
-$n$, also for projective special linear groups. In rank two we describe
-the next comparison kernel and give finite fillings of Menet's
-six-point cycle at every prime.
+For consecutive general linear groups of ranks $m$ and $m-1$ we prove
+relative vanishing in degrees $d<2m$ modulo a prime $\ell$ over
+infinite fields splitting $T^\ell-a$ for every $a$ and all polynomials
+of degrees $2$ through $\ell-1$. For special linear groups we also
+assume divisibility of the units by $m$ and $m-1$ in ranks $m\ge2$.
+The range is sharp away from the characteristic.
+Over arbitrary infinite fields we bound the number of successive root
+adjunctions needed to kill the relative maps. The proof passes from
+ordered symbols for double Steinberg homology to two finite filtrations.
+Over finite fields in cross characteristic we compute the first possible
+relative group, in degree $2m-1$, and its maps under field extension.
+Over $\CC$ we obtain Friedlander--Milnor comparison through degree $2r$
+for the general, special and projective special linear groups in rank $r$.
+We give examples of proper subfields with the same comparison range and
+reduce the next complex comparison problem to second homology with
+double Steinberg coefficients.
 \end{abstract}
 
 \section{Introduction}
@@ -68,6 +72,12 @@ group homology are discrete, with coefficients $k$ unless specified.
 For complex groups we identify the topological classifying spaces
 with those of their maximal compact subgroups.
 
+The same stabilization problem over a smaller field has an arithmetic
+component. For example, in rank one over $\mathbb Q$, adjoining all square
+roots kills relative degree one modulo two, but no finite extension
+does so. We first state the conclusions for algebraically closed
+fields, then describe how the field of definition enters.
+
 \begin{mainthm}\label{thm:four}
 Comparison is an isomorphism through degree four for
 $\SL_2(\CC)$, $\GL_2(\CC)$ and $\PSL_2(\CC)$ at every prime. In particular
@@ -78,7 +88,7 @@ $\SL_2(\CC)$, $\GL_2(\CC)$ and $\PSL_2(\CC)$ at every prime. In particular
 The integral group $H_4(\SL_2(\CC);\ZZ)$ is divisible.
 \end{mainthm}
 
-Let $F$ be algebraically closed. Put $G_m=\GL_m(F)$, $S_m=\SL_m(F)$
+For Theorems~\ref{thm:range} and~\ref{thm:fields} let $F$ be algebraically closed. Put $G_m=\GL_m(F)$, $S_m=\SL_m(F)$
 and $G_0=S_0=1$. Stabilization adds a trivial line. Write
 $D(V)=\St_k(V)\otimes_k\St_k(V)$ with the diagonal action, where
 $\St_k$ denotes the Steinberg module.
@@ -113,7 +123,111 @@ $H,\ell,i,s$ for the support of a filling of any mod-$\ell$ bar
 boundary of degree $i$ supported on at most $s$ terms, uniformly in $F$.
 \end{mainthm}
 
-\paragraph{The obstruction in each rank.}
+\subsection{The role of the field}
+In rank one the relative group in degree one is
+$F^\times/F^{\times\ell}$ for the general linear group. Thus even a
+degree-one statement depends on the field. We ask which roots suffice
+in higher ranks, and what happens to a whole relative group when we
+adjoin those roots. For an arbitrary field $F$ write
+\[
+ R^X_{m,d}(F)=H_d(X_m(F),X_{m-1}(F);k),\qquad X=G,S,
+\]
+where $G_m(F)=\GL_m(F)$ and $S_m(F)=\SL_m(F)$.
+A \emph{round} over an infinite field $F$ takes place in a fixed
+algebraic closure. First adjoin all roots of $T^\ell-a$ for every
+$a\in F$. Next, for $j=\ell-1,\ldots,2$ in descending order, adjoin
+all roots of all degree-$j$ polynomials over the field reached just
+before that step. Larger intermediate fields are allowed. At two only
+the first step occurs. The number of stages is finite, although a
+single stage can have infinite degree.
+
+\begin{mainthm}[Splitting fields]\label{thm:fixed}
+Let $F$ be infinite. Suppose every $T^\ell-a$ with $a\in F$ splits
+over $F$, as does every polynomial of degree $2$ through $\ell-1$.
+For every $m\ge1$,
+\[
+ H_1(G_m(F);D(F^m))=0,\qquad R^G_{m,d}(F)=0\quad(0\le d<2m).
+\]
+For $m\ge2$ the same relative vanishing holds for $S_m$ if the
+$m$-th and $(m-1)$-st power maps on $F^\times$ are surjective.
+The pair for $S_1$ is trivial. These relative statements hold with
+all finite $\ell$-primary coefficients. For nonzero such coefficients
+and $\ell\ne\operatorname{char}F$ the relative group in degree $2m$
+is nonzero in each of the indicated cases except $S_1$.
+\end{mainthm}
+
+At two this applies to $G$ over every infinite quadratically closed
+field and over every infinite perfect field of characteristic two.
+In the latter case separable quadratics need not split.
+
+\begin{mainthm}[Maps under extension]\label{thm:tower}
+For every infinite field $F$, one round kills the map on
+$H_1(G_m(F);D(F^m))$ in all ranks simultaneously. Put
+\[
+ b(m)=m(1+\lfloor\log_2 m\rfloor).
+\]
+For $d<2m$ the map from $R^G_{m,d}(F)$ to the corresponding group
+after $b(m)$ rounds is zero. For $S_m$, $m\ge2$, require each round
+starting at $K$ also to include an $\ell m(m-1)$-st root of every
+element of $K^\times$. Then $2^d(b(m)+1)$ such rounds suffice to kill
+the map on $R^S_{m,d}(F)$ for $d<2m$.
+\end{mainthm}
+
+Over a finite extension of $\mathbb Q_p$, one finite extension
+therefore kills these maps for both groups, simultaneously through
+any prescribed rank and throughout the range. The same holds over
+$\FF_q((t))$ for $\ell\le\operatorname{char}\FF_q$.
+In characteristic two at $\ell=2$, the $b(m)$-fold iterate of
+Frobenius kills $R^G_{m,d}$ below $2m$. The source of a zero map
+can be large, as the following obstruction shows.
+
+\begin{mainthm}[Arithmetic quotients]\label{thm:detect}
+Suppose $\ell\ne\operatorname{char}F$ and $\mu_\ell\subset F$.
+There are natural surjections
+\[
+ \operatorname{coker}\!\left(H_{2m-a}(X_{m-1}(F);k)
+ \longrightarrow H_{2m-a}(X_m(F);k)\right)
+ \twoheadrightarrow H^a(F,\mu_\ell^{\otimes m})
+\]
+for $0\le a\le m$ if $X=G$ and $0\le a\le m-2$ if $X=S$.
+The target is Galois cohomology. A class with nonzero image remains
+nonzero after any finite extension of degree prime to $\ell$.
+\end{mainthm}
+
+Over number fields and nonarchimedean local fields of characteristic
+different from two, at $\ell=2$ this gives failure at $2m-2$ for
+$G_m$ when $m\ge2$ and $S_m$ when $m\ge4$. At every invertible
+prime the range $d<2m$ fails in arbitrarily large ranks over these
+fields, even without roots of unity (Section~\ref{sec:detect}).
+
+\begin{mainthm}[Square classes]\label{thm:imperf}
+Suppose $\operatorname{char}F=2$, $[F:F^2]=2$ and $\ell=2$.
+For $V=F^\times/F^{\times2}$ there is an isomorphism of $k$-spaces
+\[
+ H_1(G_m(F);D(F^m))\cong
+ \bigoplus_{j=1}^m\left(V^{\otimes j}\Big/
+ \sum_{0<i<j} V^{\otimes i}\mathbin{\amalg}V^{\otimes(j-i)}\right).
+\]
+Here $\amalg$ sums all order-preserving interleavings with multiplicity.
+\end{mainthm}
+The degree-one summand is $V$. For example, the formula applies
+over $\FF_{2^f}((t))$. Twisted nonvanishing alone does not imply
+ordinary relative nonvanishing.
+
+\paragraph{Finite fields and comparison.}
+Theorem~\ref{thm:finite} computes the first possible relative group
+over $\FF_q$ for $\ell\nmid q$. In degree $2m-1$ it is
+$\Lambda/(q^m-1)\Lambda$ for $\Lambda=\ZZ/\ell^h$, and extension
+of degree $r$ acts by the geometric sum in $q^m$ of length $r$.
+Here again $S_1$ is excluded. Corollary~\ref{cor:alg} characterizes
+the algebraic extensions of finite fields with vanishing below $2m$
+in every rank. Theorem~\ref{thm:subfield} gives complex comparison
+from proper subfields, including $\mathbb Q^{\mathrm{solv}}$ at
+$2,3,5$. Theorem~\ref{thm:next} identifies the first possible complex
+kernels for all three groups. In rank three it gives two tests for
+comparison in degree seven. Both remain open here.
+
+\subsection{The obstruction in each rank}
 Galatius, Kupers and Randal-Williams prove ordinary relative vanishing
 for $G_m$ in the range $3d<5m$ at every prime
 \cite[Theorem~F(iii) and \S9.5]{GL}, using in particular divisibility
@@ -127,6 +241,13 @@ field characteristic this accounts for the entire range obtained
 by the rank-three argument. The first pair missed by that bound
 is $(m,d)=(4,7)$.
 Eliminating it in every rank yields Theorem~\ref{thm:range}.
+For fields with $\ell$-divisible units and split $T^\ell-1$,
+compare also \cite[Corollary~9.11]{GL}. At two these are the field
+conditions of Theorem~\ref{thm:fixed}. At larger primes the
+additional splitting assumptions enter the descent in polynomial
+degree. The rational calculation for number fields in
+\cite[Proposition~5.4]{Tate} uses a different coefficient hypothesis.
+Over $k$ it is important to retain divided powers throughout.
 
 Abdelnaim, Chan, Kupers, Sroka and Scalamandre
 \cite[Theorem~D]{ACKSS} identify the corresponding special linear
@@ -167,6 +288,14 @@ multiplicity $\ell$ in every surviving tensor, even in characteristic
 $\ell$. The cellular argument and the field comparison follow in
 Sections~\ref{sec:slope} and~\ref{sec:field}.
 
+For a tower the lower ranks need not vanish. In
+Section~\ref{sec:roots} we first kill a quotient by products, using
+only one round. Section~\ref{sec:bars} recovers the full twisted
+group by filtering the second bar. A second filtration, on a relative
+cobar complex, then bounds the number of rounds for ordinary homology.
+Sections~\ref{sec:detect} and~\ref{sec:finite} give independent
+arguments using Chern classes and Lang's theorem, respectively.
+
 \paragraph{Beyond degree four in rank two.}
 Section~\ref{sec:orbits} describes the remaining degree-five group
 using two flags and ordered projective configurations. Menet
@@ -185,7 +314,9 @@ Propositions~33, 45]{CRR} and Kupers, Rudenko and Sierra
 to keep track of their validity over $k$. A shuffle $u\amalg v$ is
 the sum of all interleavings preserving the two internal orders, with
 positive signs and multiplicities. For vector bases we use complementary
-spaces. Fix an $n$-dimensional space $V$ over $F$.
+spaces. Fix an $n$-dimensional space $V$ over $F$. The linear
+constructions in this section work over any field. We indicate where
+divisibility or algebraic closure first enters the argument.
 
 \subsection{Opposite flags and balance}
 Use the top reduced cycles on the building of proper nonzero
@@ -355,7 +486,37 @@ For a sum $z$ of products, the sum of the replacement terms is the
 single element $j_V f_V(z)$ by \eqref{eq:lift}, even if the splittings vary.
 This vanishes for $z\in K(V)$. The opposite inclusion follows from \eqref{eq:shuffle}.
 
-Induct on dimension. In rank one the group in \eqref{eq:regular} is
+For arbitrary $F$ put $J_{n,q}=H_q(G_n(F);D(F^n))$, with
+$J_{0,0}=k$. The letter $J$ with two indices denotes homology,
+whereas $J(V)$ denotes the subspace of basis shuffles.
+Use the product obtained by concatenating apartments in both factors.
+Under $s$ it is the unsigned shuffle. Indeed, for ranks $a,b$ the
+two opposite interleavings have complementary inversion counts
+adding to $ab$. Their sign $(-1)^{ab}$ is canceled by the ratio of
+the three normalizations in $s$. We use this normalization throughout.
+Changing the order of bar suspensions can contribute a common Koszul
+sign for a given pair of bidegrees, which does not change the product
+subspaces.
+
+Without assuming lower-rank vanishing we obtain
+\[
+ W_n(F):=\left((K(V)+J(V))/J(V)\right)_G
+ \cong J_{n,1}\Big/\sum_{i=1}^{n-1}J_{i,1}J_{n-i,0}.
+\]
+Indeed, the image of \eqref{eq:intersection} in $K(V)_G$ corresponds
+under the connecting map \eqref{eq:regular} to precisely these products.
+Lift a degree-one cycle in the first block to chains with coefficients
+in $B$ and multiply by a degree-zero basis lift in the second block.
+Taking the boundary and then including the block subgroup gives
+the shuffle of the connecting boundary with the second lift.
+Conversely every first-block kernel element represents a connecting
+class and every basis lift maps to the degree-zero generator. All
+splittings of the same dimensions are conjugate. Right exactness of
+coinvariants now gives the formula. The maps on these classes commute
+with field extension, since ordered bases, flags and the formula
+for $f$ extend. No naturality of the auxiliary $j_U$ is required.
+
+For algebraically closed $F$ we may also induct on dimension. In rank one the group in \eqref{eq:regular} is
 $F^\times\otimes k=0$. If this group
 vanishes in all smaller ranks, the right side of \eqref{eq:intersection} maps to zero in $K(V)_G$.
 Indeed, each element of a smaller kernel is then a sum of differences
@@ -368,16 +529,18 @@ K(V)_G\ \xrightarrow{\sim}\ \big((K(V)+J(V))/J(V)\big)_G=:W_n.
 In particular no exactness on the left of a coinvariant sequence is assumed.
 
 \subsection{Normalization at a functional}
-For a nonzero functional $h$ define $R_h:D(V)\to B(V)$ by applying $s$, dropping
+We work over an arbitrary field again and abbreviate $W_n(F)$ to
+$W_n$. For a nonzero functional $h$ define $R_h:D(V)\to B(V)$ by applying $s$, dropping
 words with a line contained in $\ker h$, and taking the unique vectors of $h$-value one on the
 surviving lines. Since the test is independent of order, $R_h M\subset J$. Also
 \begin{equation}\label{eq:normalize}
 fR_h z\equiv z\pmod M.
 \end{equation}
 To see this, use the basis in Section~\ref{sec:section} with top hyperplane $\ker
-h$ and top form $h$. Single-run top words return themselves. Every other basis
-element is a product with a positive-dimensional lower factor and its projection is
-zero.
+h$ and top form $h$. A single top run returns itself because only its star survives.
+Every basis word has a top letter since its vectors span $V$.
+Thus a word with a lower run represents a product with a
+positive-dimensional lower factor and is killed by $R_h$.
 
 For a nonconstant tuple $x=(x_0,\ldots,x_n)$ define
 \[
@@ -410,6 +573,9 @@ of the decomposition relation in
 For $y=(0,a,\ldots,a)$ with $a\ne0$, only the star at zero survives.
 Thus $C(x)-A(a)=C(x/a)$, where $A(a)=C(0,a,\ldots,a)$.
 Taking $x=(0,ab,\ldots,ab)$ gives $A(ab)=A(a)+A(b)$.
+For an arbitrary field this gives the additive correction
+$C(ax)=C(x)+A(a)$ for nonconstant $x$. For the rest of
+Sections~\ref{sec:tuples}--\ref{sec:field} take $F$ algebraically closed.
 Since $F^\times$ is divisible and the target is killed by $\ell$,
 $A=0$. This proves invariance under nonzero scaling.
 
@@ -463,7 +629,7 @@ generated by shuffles of two positive lengths,
 \end{equation}
 \end{lemma}
 The tensor $T_n[Y]$ need not be $\mathcal S(y)$ for arbitrary inputs.
-We verify their equality separately in each application.
+Where the calculation needs this equality we verify it separately.
 
 \begin{proof} Regard the edges as the lines of the vectors $v_j-v_i$ for a formal
 basis with $v_0=0$. The plane of two edges contains either just these two graphic
@@ -1315,6 +1481,1042 @@ the remaining quotient of $H_4(K;k)$ has dimension one. Hence
 \]
 The divisibility of this compact group's integral fourth homology remains undetermined here.
 
+\section{Root adjunction over infinite fields}\label{sec:roots}
+We return to an arbitrary infinite field. In contrast with
+Section~\ref{sec:poly}, the symbols in lower ranks can be nonzero.
+For instance in rank one, a unit may become an $\ell$-th power only
+after extension. This is why we took the quotient $W_n$ by products
+before using the induction hypothesis in Section~\ref{sec:tuples}.
+
+\begin{lemma}\label{lem:round}
+For a round $K\subset E$, the map $W_n(K)\to W_n(E)$ is zero
+for every $n\ge1$.
+\end{lemma}
+\begin{proof}
+Let $\widetilde U_n$ be the formal symbol space of
+Section~\ref{sec:tuples} with scaling invariance replaced, on
+nonconstant tuples, by the relations
+\[
+ C(ax)=C(x)+A(a),\quad A(a)=C(0,a,\ldots,a),\quad
+ A(ab)=A(a)+A(b)\qquad(a,b\ne0).
+\]
+Retain translation, shuffles, the zero constant symbol and
+\eqref{eq:decompose} with precisely the same omissions. We have a
+natural surjection $\widetilde U_n\to W_n$ over every field. It
+suffices to kill the formal map.
+
+\emph{The splitting schedule.}
+Use divisors at finite $E$-rational points throughout. The proof of
+Proposition~\ref{prop:variation} gives \eqref{eq:variation} in
+$\widetilde U_n(E)$ whenever the required roots can be chosen there.
+Indeed in the linear step translation and negation introduce the
+same $A(-1)$ at both parameters. It cancels on subtraction. Higher
+steps use only \eqref{eq:decompose} and \eqref{eq:modshuffle}.
+The latter holds after summing the signed tree words. The terminal
+recursion for the root letters still uses identical choices on equal
+polynomials, so coinciding roots introduce no extra splitting condition.
+
+Fix all but one entry in $K$ and let that entry be $b+t^\ell$, where
+$b$ is one of the fixed values. In the leading-coefficient step the
+crossing polynomials after division are all $t^\ell-c$, $c\in K$.
+Their roots are present after the first stage. Removing a root reduces
+the degree, and internal differences of monic polynomials reduce it
+as well. Hence at degree $j<\ell$ every branch needs only roots of
+polynomials over the field reached before stage $j$. Branches skipping
+a degree can simply pass through that stage. All exceptions in the
+variation argument are algebraic over the field generated by the
+fixed entries when the roots are chosen algebraically over those
+entries. A tree contributing a nonzero tensor must have every edge
+incident with the moving slot. Its edge to $b$ has letter $\ell[0]$.
+Thus two values in $K$ transcendental over the fixed entries give
+equal symbols in $\widetilde U_n(E)$, even for an inseparable power.
+
+\emph{Removing the transcendence assumption.}
+Take an elementary extension of the whole finite sequence of nested
+fields with arbitrarily many new bottom-field elements algebraically
+independent over the old top field $E$. For compactness, add to the
+elementary diagram the required nonvanishings of polynomials over $E$.
+Any finite product of these nonzero polynomials is nonzero somewhere
+on $K^N$ by infinitude. The splitting conditions at each stage are
+first order. Moreover $\widetilde U_n(E)$ injects into the formal
+space at the enlarged top field. A particular dependence on the
+defining relations uses only finitely many parameters. With its
+coefficients, equalities of tuple entries and pattern of omitted
+words fixed, its existence is expressed by finitely many field
+equalities and inequalities. Elementarity brings it back to $E$.
+
+In the enlarged tower all symbols $C(0,z_1,\ldots,z_n)$ with
+bottom-field entries algebraically independent over $E$ have the
+same value $c$. Interpolate through a fresh independent tuple,
+changing one coordinate at a time. For two jointly independent tuples
+of this kind the ratios in \eqref{eq:decompose} are again independent
+over $E$. Indeed the tree difference matrix has determinant $\pm1$
+by leaf deletion, and the denominators are nonzero in the field
+of the second tuple. Thus $0=c-c=(\sum_w c_w)c=c$. Now put an
+original nonconstant tuple from $K$ in the denominator and an
+independent tuple in the numerator. Each retained list is still
+independent. The original symbol therefore vanishes upstairs and
+already in $\widetilde U_n(E)$.
+\end{proof}
+
+\section{Two filtrations for maps on homology}\label{sec:bars}
+Vanishing over the union of a tower would allow the extension to
+depend on a homology class. To obtain a bound for a whole group we
+need to count two different lengths. The outer length in a double
+bar first recovers all of $J_{n,1}$ from the quotients $W_i$. The
+cobar length then measures how many times a map that is zero on
+graded pieces must be composed.
+
+\subsection{The two bars}
+
+Adjoin the unit to the algebra of Section~\ref{sec:slope} and put
+\[
+ R=\bigoplus_{n\ge0} C_*(BG_n(F);k).
+\]
+Block sum is the multiplication and projection to rank zero is the
+augmentation. The groupoid of vector spaces under direct sum gives
+the $E_\infty$ structure. In homological conventions each bar letter
+adds one degree. Thus
+\begin{equation}\label{eq:bars}
+ H=H_*(BR),\quad H_{n,d}\cong H_{d-n}(G_n(F);\St_n),\quad
+ H_{2n+q}(B^2R)_n\cong J_{n,q}.
+\end{equation}
+Here the final subscript indicates rank and $\St_n=\St_k(F^n)$.
+Both bars include the empty word. These are the building
+identifications of \cite[\S\S5--6]{GL} with the suspensions restored.
+Infinitude supplies the Nesterenko--Suslin hypothesis as in
+Section~\ref{sec:slope}. In particular $J_{n,q}=0$ for $q<0$.
+We explain product compatibility and the bottom map explicitly.
+
+A double bar simplex in bidegree $(p,q)$ is represented by a
+$p$-by-$q$ grid of summands of $F^n$, taken up to change of
+coordinates in the homotopy orbit construction. Zero rows or columns
+are degenerate. Internal faces sum adjacent rows or columns.
+Cumulative sums give a pair of flags. As in Section~\ref{sec:flags},
+the dimensions of their intersections determine the grid dimensions
+by double differences. The split stabilizer is the block product,
+and the flag stabilizer also contains the strictly triangular blocks
+weakly decreasing both indices and strictly decreasing at least one.
+The comparison of split and ordinary buildings in \cite{GL} gives
+the homology equivalence. Direct sum followed by independent signed
+shuffles of the two flags gives the apartment product in both
+factors, with the sign convention of Section~\ref{sec:tuples}.
+
+In top bidegree $(n,n)$ the normalized rank grids are permutation
+matrices. Recording just the dimensions of a grid is the rank
+augmentation, and on flag pairs it records the intersection
+multiplicities. Both descriptions commute with merging adjacent
+rows and columns. The coefficient of the reverse permutation in the
+image of a double cycle is the sum of its coefficients on opposite
+flag pairs. On $f(v)$ this is $(-1)^{\binom n2}\sum_w c_w=\pm1$
+by \eqref{eq:tree}. The coefficient is invariant under change of
+coordinates and no higher normalized bidegree can bound it in the
+rank grid. Thus the augmentation is nonzero on the abutment in
+degree $2n$. By the bottom calculation of Section~\ref{sec:slope}
+it is an isomorphism there. The $J_{n,0}$ therefore form the
+divided power algebra on the rank-one class, including over $k$
+when some binomial coefficients vanish.
+
+Bar deconcatenation
+and the homotopy commutative multiplication give $H$ the structure of a connected
+graded commutative bialgebra, graded also by rank. Equivalently take the bar
+simplicial object in augmented commutative algebra objects in the symmetric monoidal
+derived $\infty$-category. The diagonal at a cut multiplies componentwise, and the
+shuffle cross product and Alexander--Whitney cut give the bialgebra identity on
+homology. Filtering the second bar by outer length gives a multiplicative spectral
+sequence
+\begin{equation}\label{eq:tor}
+E^2_{p,t}=\operatorname{Tor}^{H}_{p,t}(k,k)\Longrightarrow H_{p+t}(B^2R).
+\end{equation}
+Here $p$ is bar length, $t$ the internal degree, and $d_r$ has bidegree $(-r,r-1)$. In
+the skeletal model the normalized length-$p$ quotient is the $p$-fold tensor of the
+augmentation ideal suspended $p$ times. The first differential merges neighbors. The
+shuffle of outer simplices respects the sum of lengths and gives the shuffle product
+on this Tor page. Thus products on later pages obey the Leibniz rule. These
+constructions use neither a strict commutative dg model in characteristic $\ell$ nor a
+collapse assumption. All filtrations at fixed positive rank $n$ have length at most
+$n$.
+
+Write $s$ for the rank-one degree-one class of $H$. It is primitive and $s^2=0$ since $H_0(G_2;\St_2)=0$
+\cite[\S6.1]{GL}. Projection to the unit and $ks$ is a bialgebra map to $\Lambda(s)$,
+split by inclusion. Put $L=H/(s)$, a quotient bialgebra. As algebras,
+\[
+H\cong L\otimes\Lambda(s).
+\]
+Indeed the right coaction obtained by projection on the second factor of the coproduct
+has the form $x\otimes 1+\partial x\otimes s$. Coassociativity gives $\partial^2=0$,
+and $\partial(xs)=x-\partial x\,s$ for homogeneous $x$. Thus $\ker\partial$ is a
+subalgebra projecting isomorphically onto $L$ and
+$H=\ker\partial\oplus(\ker\partial)s$. This splitting is natural.
+
+\begin{lemma}\label{lem:diag} In all positive ranks $L_{n,d}=0$ for $d<2n$. Set
+$A_n=L_{n,2n}$ and let $Q_n=A_n/\sum_{i=1}^{n-1}A_i A_{n-i}$. There are natural
+isomorphisms
+\begin{equation}\label{eq:firstsplit}
+Q_n\simeq W_n,\qquad
+J_{n,1}\simeq\bigoplus_{i=1}^n \gamma_{n-i}Q_i,
+\end{equation}
+where $\gamma_j$ is the degree-zero double Steinberg generator in rank $j$.
+\end{lemma}
+
+\begin{proof} The Tor page in \eqref{eq:tor} is the tensor product of $\Gamma([s])$
+and $\operatorname{Tor}^{L}(k,k)$ by the algebra splitting, with $\gamma_j$
+represented by $j$ copies of $s$ in length $j$, total degree $2j$. In the target of the rank augmentation the first bar of $k[\sigma]$ has exterior homology on $s$. Its second
+bar has a single class in rank $n$, of total degree $2n$ and outer
+filtration $n$. The surjection on the abutment just proved must
+therefore meet that filtration. The unique source term there is
+the string of $n$ letters $s$ and no longer string exists in rank
+$n$. This forces $\gamma_n$ to survive.
+
+Induct on $n$. In smaller ranks use the bound for $L$. A length-one indecomposable of
+$L$ in rank $n$ and internal degree $d\le 2n$ has no outgoing differential. Any
+incoming source for $r\ge2$ has length at least three and total degree $d+2\le2n+2$.
+In the Tor decomposition all its $L$-letters are of smaller rank and contribute at least twice their rank plus one to the total degree. Hence there are at most two such letters. The source
+on page two is a sum of products of a divided power with a class of $L$-bar length at
+most two. These factors have no outgoing differential on any page $r\ge2$ because a
+positive rank cannot end in column zero, and the divided powers are permanent. This
+also excludes a higher differential from any surviving quotient of that source, by the
+product rule on each successive page.
+
+For $d<2n$ these indecomposables must therefore vanish. Degrees below $2n$ on the
+abutment are zero and degree $2n$ is already exhausted by $\gamma_n$. Products of
+positive $L$-ranks cannot occur below $2n$ by induction. The rank-one case follows
+directly from $BR$ in that rank. This proves the bound. In total degree $2n+1$ the
+only possible terms on page two are one length-one $L$-indecomposable on its diagonal
+times a divided power. They all survive, by the preceding length-one argument and
+multiplicativity. More explicitly, every incoming source of length at least three in
+total degree $2n+2$ is again a divided power times a class of length at most two.
+
+The length-one group injects canonically into the abutment because filtration zero is
+zero in positive rank. Multiply these actual lifts by the $\gamma_j$ in the abutment.
+Their leading terms give each successive graded piece isomorphically, by the tensor
+product formula for Tor. This triangular map is an isomorphism, natural in the field.
+Products with a positive $\gamma_j$ span precisely the summands with positive divided
+power index, using the divided power multiplication in the abutment. Taking the
+quotient proves \eqref{eq:firstsplit}.
+\end{proof}
+
+In particular Lemma~\ref{lem:round} kills $J_{n,1}$ in one round even if lower ranks
+over the starting field are nonzero. It also takes the positive ideal $A_+$ of
+$A=k\oplus\bigoplus A_n$ into $(A_+)^2$ over the next field. After $h$ rounds it takes
+that ideal into $(A_+)^{2^h}$. Hence every $A_j$, $1\le j\le m$, maps to zero after
+$h=1+\lfloor\log_2 m\rfloor$ rounds.
+
+\subsection{Relative homology from a cobar complex}
+\begin{lemma}[Relative cobar]\label{lem:cobar} There is a natural finite filtration
+spectral sequence for $R^G_{m,d}(F)$ whose second page is computed by the normalized
+cobar of $L$. A word of length $p$ with ranks $n_i>0$, internal degrees $t_i$, has
+rank $\sum n_i$ and total degree $\sum t_i-p$.
+\end{lemma}
+
+\begin{proof} Take normalized chains with the associative block sum product. The
+ordinary coalgebra $BR$ is the reduced tensor bar with a counit adjoined. Its cobar
+$\Omega BR$ maps by the counit of bar-cobar to $R$ by a quasi-isomorphism. Here one
+can check the latter assertion by filtering by the total number of original letters.
+At fixed number $j$ the splitting part of the differential toggles each of the $j-1$
+gaps from an inner to an outer separator, giving a contractible tensor of two-term
+complexes for $j>1$. Tensoring with the complexes of original letters preserves this
+contraction. Merging original neighbors lowers $j$, and the one-letter component maps
+identically to the augmentation ideal. Rank bounds $j$.
+
+The desuspension of the one-letter bar of the rank-one unit is a cycle mapping to the
+stabilization element $\sigma$ of $R$. Left multiplication prepends this single cobar
+letter and is injective on underlying chains. Its cokernel therefore models the cone
+for stabilization, also in rank one. Use decreasing filtration by outer cobar length
+on this quotient. On the first page one has the ordinary cobar of $H$ modulo words
+beginning with $s$, with differential induced by reduced coproduct. Indeed on
+associated graded the first letter is quotiented by the one-dimensional cycle, whose
+class is nonzero on homology. This description uses the associative bar diagonal, the
+same deconcatenation as above.
+
+Write $P=\Lambda(s)\subset H$. The last quotient computes
+$\operatorname{Cotor}_H(P,k)$. The normalized comodule cobar $P\otimes\Omega H$
+consists of two copies of $\Omega H$ with the extra coaction differential from the $s$
+copy to the $1$ copy given by prefixing $s$. Thus it is the cone of the injective
+prefix map. This identification preserves the cobar grading on the quotient (put the
+$s$ copy in the same word length as its unprefixed tail, and count its internal degree
+one). The projection to the quotient is a quasi-isomorphism since its kernel pairs two
+copies of the same complex by the shifted identity.
+
+Finally $H$ is cofree as a left $L$-comodule. With $\pi:H\to L$ and $\epsilon_s:H\to
+P$ the two projections, the map $(\pi\otimes\epsilon_s)\Delta$ is a left comodule
+isomorphism $H\to L\otimes P$. Its components are $\pi x$ and $\pi\partial x$ by the
+splitting above. Coassociativity gives left colinearity. In particular $k\square_L
+H=P$ as right $H$-comodules. A cofree left $H$-comodule resolution of $k$ remains
+cofree after corestriction to $L$, and cotensoring with $P$ over $H$ is the same as
+cotensoring with $k$ over $L$. This gives
+$\operatorname{Cotor}_H(P,k)=\operatorname{Cotor}_L(k,k)$ with rank, internal degree
+and resolution length preserved, proving the claim.
+\end{proof}
+
+By Lemma~\ref{lem:diag}, $t_i\ge 2n_i$ for each letter of $L$.
+In a word of positive rank $m$ and total degree $d<2m$, at least one $t_i$
+equals $2n_i$. Otherwise $\sum(t_i-1)\ge2m$. Such a factor is killed after $h$ rounds,
+so the map on the second page of Lemma~\ref{lem:cobar} in this rank and degree is
+zero. In particular each such map is zero on the associated graded of the abutment.
+On the abutment the induced map sends the $p$-th filtration
+subspace into the $(p+1)$-st. In particular one block of $h$ rounds
+need not kill the group itself. There are only the indices $1,\ldots,m$ in positive
+rank, so $mh=b(m)$ rounds suffice. This proves the general linear statement of
+Theorem~\ref{thm:tower}. Taking all fields equal proves the first two conclusions of
+Theorem~\ref{thm:fixed}.
+
+\subsection{Determinant and the relative action}\label{sec:det}
+
+For $m\ge2$ compare the determinant sequences in consecutive ranks. Filtering the
+fiberwise mapping cylinder pair over $BF^\times$ gives a natural homological spectral
+sequence
+\begin{equation}\label{eq:detrow}
+E^2_{i,j}=H_i(F^\times;R^S_{m,j}(F))\Longrightarrow R^G_{m,i+j}(F).
+\end{equation}
+If a unit $u$ has both an $m$-th and an $(m-1)$-st root, its determinant action on either
+absolute special linear homology is trivial. Multiply a conjugating matrix by a scalar
+to obtain determinant one in the required rank. On relative homology $M$ this only
+immediately gives $(u-1)^2 M=0$, by the exact sequence with submodule the absolute
+cokernel and quotient the preceding kernel. If $a=u^\ell$ then $(a-1)M=(u-1)^\ell
+M=0$. Thus in Theorem~\ref{thm:fixed} the entire action is trivial. The lowest nonzero
+row in \eqref{eq:detrow} would have its full coefficient space surviving in column
+zero, a contradiction through $2m-1$. A composition series and the exact sequences of
+relative chains extend the fixed-field conclusions to finite $\ell$-primary
+coefficients.
+
+For the map assertion, use enriched rounds as in Theorem~\ref{thm:tower}. Each such
+round sends the image of the old augmentation ideal acting on $M$ to zero, by applying
+the preceding calculation in the new field. Indeed, for $a\in K^\times$ and $v^{\ell
+m(m-1)}=a$, the unit $u=v^{m(m-1)}$ has both required roots and $a=u^\ell$. We show by
+induction on $d<2m$ that $N_d=b(m)+1+\sum_{j<d}N_j$ rounds kill the map on
+$M_d=R^S_{m,d}$. In column zero of \eqref{eq:detrow} the map on the limiting term is
+zero after $b(m)$ rounds by the general linear result. The kernel from page two to the
+limiting term in position $(0,d)$ is filtered by the incoming images from $(r,d-r+1)$,
+$2\le r\le d+1$. After $N_{d-r+1}$ rounds the corresponding source map is already zero
+on page two, since on the group bar complex the induced coefficient map is zero.
+Starting at the last incoming image and working back, $\sum_{j<d}N_j$ more rounds
+therefore kill the image on coinvariants. One additional round kills the ambiguity
+from the augmentation ideal. This proves Theorem~\ref{thm:tower}, since the recurrence gives
+$N_d=2^d(b(m)+1)$. Rank zero and $m=1$ need no determinant comparison.
+
+\subsection{Examples and the size of the extension}
+
+\paragraph{Characteristic two.} For the ordinary general linear assertion modulo two a
+round can be exactly $F\subset F^{1/2}$. Identification of the endpoint after $b(m)$
+rounds with $F$ by raising to $2^{b(m)}$ proves the Frobenius assertion. The
+perfection of $\FF_2(t)$ is one fixed-field example. Its finite constant field does
+not contain $\FF_4$.
+
+\paragraph{Local fields.} For a finite extension of $\mathbb Q_p$ there are finitely
+many extensions of each bounded degree in a fixed algebraic closure, by the local
+finiteness theorem from Krasner's lemma. Indeed fix the unramified part first. The
+monic Eisenstein polynomials of a given degree over it form a compact set. They are
+separable in characteristic zero, so Krasner's lemma makes the generated extension
+locally constant up to isomorphism, and each isomorphism class has only finitely many
+embeddings. Thus each round and its enrichment are finite. In positive local
+characteristic $p\ge\ell$, the steps of degree $j<\ell$ use only tame extensions.
+There are finitely many of bounded degree. For the first step and enrichment, all
+$N$-th roots of all nonzero elements fit in a finite extension for any fixed $N$.
+Write $N=p^a u$ with $p\nmid u$. Taking $p^a$-th roots is finite since
+$\FF_q((t))^{1/p^a}=\FF_q((t^{1/p^a}))$. The quotient by $u$-th powers is finite by
+valuation, the finite residue field and Hensel lifting on principal units. Adjoin
+roots of representatives and roots of unity. The same facts apply to every
+intermediate finite local field. For finitely many ranks take the compositum of their
+endpoints, by functoriality. In the case $p=\ell$ the construction allows purely
+inseparable extensions.
+
+\paragraph{A proper infinite extension of a local field.} Suppose $p>\ell$, $q$ is a
+power of $p$ and $D=\ell!$. The field
+\[
+F=\bigcup_{j\ge0}\FF_{q^{D^j}}((t^{1/D^j}))
+\]
+satisfies the hypotheses for $G$ but has no $p$-th root of $t$ by its value group.
+Indeed a finite extension of degree at most $\ell$ of a stage is tame. Following its
+unramified part of degree $f$, a totally ramified part of degree $e$ is generated by a
+root of $X^e-c\pi$ with $c$ a residue-field unit lifted to the constants and $\pi$ a
+base uniformizer. This follows by adjusting a uniformizer upstairs by an $e$-th root
+of a principal unit. Both $e$ and $f$ divide $D$, and all roots of $X^e-c$ over the
+enlarged constants have individual degrees at most $e$, hence dividing $D$. Two
+further stages suffice. One can replace $D$ by a multiple prime to $p$ to accommodate
+the special linear power conditions in any ranks with $p\nmid m(m-1)$ and with all
+primes dividing $m(m-1)$ included in that multiple. For each extra prime $s$ one needs
+only one $s$-th root. On principal units use Hensel lifting. On constants the map is
+either already onto or the constants contain $\mu_s$ and adjoining a root has degree
+dividing $s$. The value group is $s$-divisible. One may instead take the perfect
+closure of the displayed union and include every prime other than a chosen prime
+$r>\ell$ different from $p$ in the allowed ramification and residue degrees. The
+resulting field still lacks $t^{1/r}$ and satisfies the special linear power
+conditions when $r\nmid m(m-1)$.
+
+\paragraph{Number fields.} Starting with a number field, take the union of successive
+rounds. Any polynomial or unit over that union occurs at a finite stage, giving
+Theorem~\ref{thm:fixed} for $G$. For a prescribed finite list of special linear ranks
+one can use the enriched rounds. The union is proper in an algebraic closure. Indeed
+each element belongs to a finite tower whose step degrees have prime factors bounded
+by the largest polynomial degree used, by successively adjoining roots. A root of a
+prime-degree Eisenstein polynomial of larger prime degree over the starting field
+cannot belong to that tower. Section~\ref{sec:detect} gives an obstruction to killing all classes by a single finite extension of a number field.
+
+\section{Arithmetic detection by the top Chern class}\label{sec:detect}
+
+Assume $\ell$ is invertible in $F$. We give the argument on group homology, without a
+Hurewicz map from algebraic $K$-theory. This distinction avoids factorials and
+low-prime corrections. For a representation $\rho:\Gamma\to G_m(F)$ use the
+equivariant \'etale Chern class of Grothendieck as in \cite[\S2, Proposition~2.1.1 and
+Example~2.2.1]{Chern}. It is a class in $H^{2m}_{\et}(F,\Gamma;\mu_\ell^{\otimes m})$.
+Evaluating its group direction gives a natural map
+
+\begin{equation}\label{eq:chern}
+c_{m,a}(\rho):H_{2m-a}(\Gamma;k)\longrightarrow H^a(F,\mu_\ell^{\otimes m}).
+\end{equation}
+
+Indeed the discrete group acts trivially on the base and coefficients, so one can use
+the double complex of group cochains with values in Galois cochains and evaluate on a
+group cycle. Changing a cycle by a boundary changes the evaluation by a Galois
+coboundary. The representation defines a vector bundle on the simplicial classifying
+scheme over $F$. We use only functoriality, Whitney multiplication, and the Kummer
+boundary for a character. Adding a trivial line kills the top class. In particular
+\eqref{eq:chern} factors through the stabilization cokernel for the tautological
+representations.
+
+Here are the two line calculations. The pure Galois component vanishes since a line
+over the base point is trivial. A character on $\ZZ$ sending its generator to $u$ has
+first Chern class of Galois degree one and group degree one, evaluating to the Kummer
+class $(u)$. Its purely group degree-two part is zero. For a character of $C_\ell$
+taking a generator to a primitive $\zeta\in F$, the geometric part (Galois degree
+zero) evaluates to $\zeta$ on the mod-$\ell$ cycle
+\[
+Z_2(g)=\sum_{i=0}^{\ell-1}[g^i\mid g]
+\]
+in normalized bars. Lift the powers of $\zeta$ to powers of an $\ell$-th root in the
+separable closure. The Kummer boundary is the carry $\lfloor(i+j)/\ell\rfloor$ times
+$\zeta$, in additive notation for the coefficient line. The integral boundary of $Z_2$
+is $\ell[g]$. This also proves the calculation at two. A character may have a mixed
+term as well, even when $\mu_\ell\subset F$.
+
+Suppose first that $\mu_\ell\subset F$. Write $b=m-a$. For $G_m$ take the direct sum
+of the $a$ integer characters $u_i$ on separate copies of $\ZZ$ and $b$ primitive
+cyclic characters on separate copies of $C_\ell$. Pair with the cross product of the
+$a$ one-cycles and $b$ two-cycles. Exactly the first $a$ factors already consume all
+of the required Galois degree, giving, up to a fixed sign,
+\begin{equation}\label{eq:cup}
+(u_1)\cup\cdots\cup(u_a)\otimes\zeta^{\otimes b}.
+\end{equation}
+There is no symmetrization. By the norm residue isomorphism theorem \cite{BK} these
+symbols span the target, including the empty symbol for $a=0$.
+
+For $S_m$ let $b\ge2$, take $a$ integer characters and $b-1$ cyclic characters, and
+append the inverse product of them all. The remaining geometric polynomial, in
+degree-two cyclic classes $z_i$ with the twists trivialized by $\zeta$, is
+\[
+-z_1\cdots z_{b-1}(z_1+\cdots+z_{b-1}).
+\]
+The coefficient of $z_1^2 z_2\cdots z_{b-1}$ is $-1$ at every prime. One can use the
+cycle $\sum_{i,j}[g^i|g|g^j|g]$ on the first cyclic factor and $Z_2$ on the others.
+Its integral boundary is $\ell\sum_j[g|g^j|g]$ and the squared carry evaluates to one.
+This proves the remaining epimorphism. Naturality and corestriction after restriction,
+which acts by the extension degree, give the prime-to-$\ell$ assertion. The cokernel
+embeds into relative homology. This proves Theorem~\ref{thm:detect}.
+Taking $a=0$ gives sharpness in Theorem~\ref{thm:fixed} modulo $\ell$. For
+coefficients $\ZZ/\ell^h$ the reduction on relative homology in
+degree $2m$ is onto, since the preceding relative group with
+coefficients $\ZZ/\ell^{h-1}$ vanishes. Decomposing a nonzero finite
+$\ell$-primary group into cyclic summands proves the full assertion.
+
+\subsection{Consequences and variants}
+
+\paragraph{Local and global fields.} For a nonarchimedean local field with
+$\mu_\ell\subset F$ and $\ell$ invertible, the targets in degrees $a=1,2$ are nonzero.
+Use a uniformizer for the first, and
+$H^2(F,\mu_\ell)\cong\operatorname{Br}(F)[\ell]\cong\ZZ/\ell$ for the second, by the
+Kummer sequence and local class field theory \cite{Local}. The twist change uses
+$\zeta$. For a number field with the same root-of-unity assumption, local symbols at
+any nonarchimedean completion lift to global symbols by density, since $\ell$-th
+powers are open there. This proves the assertions over number fields without a global
+choice of compatible local invariants. In fact, for $a=1$ no \emph{single finite
+extension} of such a number field kills the whole map in these ranks. Take a prime
+unramified in that extension and an element of valuation one there. Its Kummer class
+stays nonzero. This gives a distinction between the finite-extension statements for
+number fields and local fields.
+
+\paragraph{Finite fields.}
+For $\ell\nmid q$ and $\mu_\ell\subset\FF_q$, taking $a=1$ gives
+failure at $2m-1$ for $G_m$ and, for $m\ge3$, for $S_m$. For $G$
+this also follows from Quillen's calculation \cite{Quillen}.
+
+\paragraph{A conditional observation at the defining prime.}
+Motivated by the periodic families studied in \arxiv{2601.12431},
+suppose that for an unbounded sequence of ranks $m$ there are
+\emph{nonzero absolute classes}
+\[
+ 0\ne x_m\in H_{d_m}(\GL_m(\FF_2);\FF_2),
+ \qquad d_m=2m/3+O(1).
+\]
+Under this hypothesis no fixed $C$ gives relative vanishing for
+$d<2m-C$ over all finite fields at the defining prime. Indeed, for
+large such $m$ both $d_m$ and $d_m+1$ lie below $2j-C$ for every
+$j\ge m+1$. Stabilization would identify $x_m$ with a nonzero
+stable class in positive degree, contradicting Quillen's vanishing
+\cite{Quillen}. The existence of this precise family is an additional
+hypothesis here. None of the theorems in this paper uses this hypothesis.
+
+\paragraph{Missing roots of unity.} Without roots of unity there is still an
+obstruction in arbitrarily large ranks whenever $F^\times/F^{\times\ell}\ne0$ and
+$\ell$ is invertible. Let $e=[F(\mu_\ell):F]>1$ and $m=1+je$ with $j\ge1$. Take one
+$\ZZ$-character $u^e$ with $(u)\ne0$, and $j$ blocks given by multiplication by
+$\zeta$ on $F(\mu_\ell)$ for independent $C_\ell$ factors. Multiply the first block
+also by the scalar $u^{-1}$ on the integer generator. The norm of $\zeta$ is one since
+the sum of a nontrivial multiplicative subgroup of $\FF_\ell^\times$ is zero. Thus the
+image is in $S_m$. Over the splitting field the integer line consumes Galois degree
+one. Each cyclic block contributes a nonzero multiple of $z_i^e$, since its weights
+are the nonzero cyclotomic conjugates. The result pairs nontrivially with the integer
+generator times the cyclic homology classes dual to those powers. Indeed $(u^e)$ stays
+nonzero after an extension of degree $e\mid\ell-1$. Hence $c_{m,1}$ is nonzero already
+over $F$ for both groups. For every invertible coefficient prime, the unit quotient is
+nonzero for number fields and nonarchimedean local fields by a discrete valuation.
+Combining the two cases, the exact bound fails in arbitrarily large ranks for each
+such field and prime. This argument does not preclude a shifted line.
+
+\section{First homology when the square subfield has index two}\label{sec:imperf}
+
+We now prove Theorem~\ref{thm:imperf}. This calculation measures what one round
+removes. It does not infer a failure of ordinary relative vanishing from nonzero
+twisted homology.
+
+Put $K=F^2$ and choose $\pi\notin K$, so that
+$F=K\oplus K\pi$. Here $\ell=2$ and $V=F^\times/F^{\times2}$. Each nonzero vector in the
+$\FF_2$-space $V$ has a unique representative $\pi+a$ up to $K^\times$, $a\in K$.
+Denote the vector by $v_a$. Define a function on words of nonzero vectors by
+\[
+B(v_{a_1},\ldots,v_{a_n})=C(\pi,a_1,\ldots,a_n)\in W_n(F)
+\]
+and give words with a zero vector value zero. All symbols with entries in $K$ vanish
+by the formal-symbol assertion in the proof of Lemma~\ref{lem:round} applied to
+$K\subset F$. Write an arbitrary tuple as $x_i=b_i+\pi d_i$ with $b_i,d_i\in K$. If
+$d$ is nonconstant, apply \eqref{eq:decompose} with denominator $d$. Every surviving
+ratio is $\pi+a$ and translation in characteristic two gives a $B$-value. If $d$ is
+constant the symbol is zero by translation. Thus the $B$-values span.
+
+\subsection{Additivity, including repeated letters}
+
+Fix all slots except one. For distinct $b,c\in K$ set
+\[
+a=\frac{\pi^2+bc}{b+c},\qquad \lambda_0=\frac1{b+c}.
+\]
+Since $(\pi+b)(\pi+c)=(b+c)(\pi+a)$, we have $v_a=v_b+v_c$. Assume initially that $a$ differs from all the other fixed tail
+entries. Use the polynomial tuple with first entry $T$, the chosen entry
+$a+\lambda_0(T^2-\pi^2)$ and the other entries unchanged in $K$. Its moving edge to
+the first entry is $\lambda_0(T+b)(T+c)$. Its edges to fixed tail entries are constant
+multiples of squares of linear polynomials over $F$, since coefficients of the form
+$T^2+d$ have $d\in K$. Thus their finite divisor letters are zero modulo two. All
+other nonzero labels occur on the edges from the first entry to fixed tail entries.
+Only the ordered star at zero remains after reduction.
+
+Here \eqref{eq:variation} can be used at $u=\pi$, a point not covered merely by a
+generic statement. In the leading-coefficient step every retained edge is incident
+with the chosen slot. Every resulting monic quadratic has nonzero value at $\pi$ by
+the assumption on $a$ and since $\pi\notin K$. All its chosen root denominators are
+therefore nonzero there. Root differences are constant with fixed omissions. The ratio
+tuple headed by zero is nonconstant at $\pi$ because its tree contains an edge at zero
+with nonzero quotient. The linear step has constant slope denominators, and its
+surviving words cannot have all evaluated ratios zero, since their trees span a
+nonconstant evaluated tuple. Thus every subtraction used to prove \eqref{eq:variation}
+is valid there, even if fixed tail entries coincide. Choose the other parameter
+generically in $K$. Its input and all its surviving star evaluations have entries in
+$K$, hence vanish. The star gives
+\begin{equation}\label{eq:squareadd}
+B(\ldots,v_a,\ldots)=B(\ldots,v_b,\ldots)+B(\ldots,v_c,\ldots).
+\end{equation}
+This argument needs no assertion that arbitrary quadratics split over $F$.
+
+For the remaining cases let $g$ be the one-variable function. We know
+$g(x+y)=g(x)+g(y)$ whenever the nonzero sum avoids a fixed finite set. The case of
+zero sum follows from characteristic two. For a general sum choose $w$ with $y+w$ and
+$x+y+w$ nonzero and outside the set, using infinitude of $K$. Compute $g(x+y+w)$ by
+the pairs $(x,y+w)$ and $(x+y,w)$, and use the formula for $(y,w)$. This proves full
+additivity. The shuffle relation in Section~\ref{sec:tuples} now gives a surjection
+\begin{equation}\label{eq:surjsquare}
+V^{\otimes n}/\mathrm{Sh}_n\twoheadrightarrow W_n(F),
+\end{equation}
+where $\mathrm{Sh}_n$ denotes the positive shuffle subspace in Theorem~\ref{thm:imperf}.
+
+\subsection{A left inverse without a presentation assumption}
+
+Use $\lambda:F^\times\to V$ in \eqref{eq:modshuffle}. On a finite sum of vector basis
+words in $K(U)+J(U)$ of Section~\ref{sec:tuples}, choose a form $h$ for which the
+values on each basis, including the initial zero, are pairwise distinct. Evaluate each
+basis $v$ by the shuffle class of $\mathcal S(0,h(v_1),\ldots,h(v_n))$. This is
+possible over the infinite field. We justify independence and descent.
+
+For two such forms $h,h'$ the difference is, by \eqref{eq:modshuffle}, the evaluation
+of $R_{h'} f$ of the sum with $h$. This lies in the evaluation of $J(U)$ and is zero.
+Indeed the tree shuffle identity is valid with arbitrary edge labels shared between
+the interleavings, including the zero letter for a zero edge. Thus the evaluation
+vanishes on each product even for a nongeneric evaluating form. Additivity follows by
+taking a common generic form on finite supports. The rule kills $J(U)$ and is
+invariant under change of basis, by transporting $h$. It therefore defines a map out
+of $W_n(F)$ by the quotient description in Section~\ref{sec:tuples}.
+
+For a tuple $x$ with distinct entries, evaluate $v-R_{h_x}f(v)$ with a generic form on
+its support. Identity \eqref{eq:modshuffle}, with denominator tuple $x$, gives exactly
+the shuffle class of $\mathcal S(x)$. For $x=(\pi,a_1,\ldots,a_n)$ with distinct $a_i$
+this is $v_{a_1}\cdots v_{a_n}$ since the other edges have square differences. Such
+words span the tensor space. To eliminate a repetition, express one repeated vector as
+the sum of two nonzero vectors fresh relative to the entire list, possible since $V$
+is infinite. This reduces the number of repeated positions in both new words. Hence
+the constructed map inverts \eqref{eq:surjsquare} on a spanning set. Combining with
+\eqref{eq:firstsplit} proves Theorem~\ref{thm:imperf}.
+
+\section{Finite fields and the first relative map}\label{sec:finite}
+
+\begin{mainthm}\label{thm:finite} Let $q$ be a prime power, $\ell\nmid q$, and
+$\Lambda=\ZZ/\ell^h$ with $h\ge1$. Take $X=G$ and $m\ge1$, or $X=S$ and $m\ge2$. Then,
+for $0\le d<2m$,
+\begin{equation}\label{eq:finite}
+H_d(X_m(\FF_q),X_{m-1}(\FF_q);\Lambda)
+\simeq
+\begin{cases}
+0& d<2m-1,\\
+\Lambda/(q^m-1)\Lambda&d=2m-1.
+\end{cases}
+\end{equation}
+With compatible identifications the map on the last line for $\FF_q\subset\FF_{q^r}$ is
+\begin{equation}\label{eq:norm}
+[u]\longmapsto [N_{m,r} u],\qquad N_{m,r}=1+q^m+\cdots+q^{(r-1)m}.
+\end{equation}
+In particular, modulo $\ell$ the last group is one-dimensional exactly when
+$\operatorname{ord}_\ell(q)\mid m$. In those ranks the map is zero exactly when
+$\ell\mid r$. If the order does not divide $m$, the full bound $d<2m$ holds in that
+rank. The rank-one special linear pair is trivial.
+\end{mainthm}
+
+For example, take $m=2$, $q=2$, $\ell=3$ and $r=3$.
+For both groups the extension to $\FF_8$ kills the nonzero relative
+class in degree three modulo three. With coefficients $\ZZ/9$ the
+same map sends $1\in\ZZ/3$ to $3\in\ZZ/9$, since
+$1+4+16=21$. Thus the extension degree alone does not determine
+vanishing independently of the coefficient exponent.
+
+The prime-coefficient dimensions for $G$ already follow from Quillen
+\cite[Theorem~3]{Quillen} in the block product notation of \cite[\S7]{Finite}. Indeed
+the homology algebra under block sum is
+$k[\sigma,\xi_1,\xi_2,\ldots]\otimes\Lambda_k(\eta_1,\eta_2,\ldots)$, with
+ranks $1,e,e$ and degrees $0,2ie,2ie-1$ for $\sigma,\xi_i,\eta_i$, respectively, where
+$e=\operatorname{ord}_\ell(q)$. The exterior factor here describes the block product
+in homology. No exterior cup-product formula at two is needed. Multiplication by
+$\sigma$ is injective. In the quotient by $\sigma$ the only possible monomial in rank
+$m>0$ below $2m$ is $\eta_1\xi_1^{m/e-1}$ for $e\mid m$. We give a direct relative
+argument to keep the extension map, the prime powers and the special linear case in
+one calculation. In particular it covers $\ell\mid\gcd(q-1,m)$.
+
+\subsection{The lowest geometric degree}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}] Work in \'etale cohomology over
+$\overline{\FF}_q$ with coefficients $\Lambda$. Fix compatible identifications for
+constant Tate twists. Write $Y=X_m$, $Y'=X_{m-1}$ as algebraic groups embedded by
+adding a final fixed line, and write $\phi$ for the endomorphism taking entries to
+their $q$-th powers. Use the simplicial scheme of the action
+\[
+g\cdot x=gx\phi(g)^{-1}\qquad(g,x\in Y).
+\]
+Its cohomology is the group cohomology of $Y(\FF_q)$. This is the Lang construction of
+Kuribayashi, Mimura and Tezuka \cite[\S\S1--2]{KMT}, written for a left action. Indeed
+the orbit map $g\mapsto g\phi(g)^{-1}$ is a surjective \'etale $Y(\FF_q)$-torsor by
+Lang's theorem. Thus the action groupoid is, \'etale locally, presented by the
+stabilizer of $1$. Equivalently resolve its object by this torsor and use descent,
+giving the classifying stack of the constant stabilizer. This identification by the
+object $1$ is natural both for the subgroup and for equivariant maps fixing $1$. It
+applies to every $\Lambda$ above.
+
+Take the cohomological mapping fiber for restriction to $Y'$, and filter by simplicial
+degree. The first-quadrant spectral sequence has
+\begin{equation}\label{eq:lang}
+E_1^{p,t}=H^t_{\et}(Y^{p+1},(Y')^{p+1};\Lambda)
+\quad\Longrightarrow\quad
+H^{p+t}(Y(\FF_q),Y'(\FF_q);\Lambda).
+\end{equation}
+Here relative cohomology on the left also means the cohomology of the mapping fiber.
+The first differential from column zero is the difference of pullbacks under action
+and projection.
+
+We give details of the geometric calculation needed in \eqref{eq:lang}. For $G_j$ the
+cohomology is free over $\Lambda$ on the exterior monomials of degrees $2i-1$ for
+$1\le i\le j$, and for $S_j$ use $2\le i\le j$. Restriction to the preceding rank
+drops the last generator, which is pulled back from $\mathbb A^j-\{0\}$ by taking the
+last column. To see this inductively, the last-column morphism is Zariski locally
+trivial with fiber an affine space times the preceding group. Local sections are
+obtained by completing a column on the open set where a given entry is invertible, and
+adjusting the determinant for $S_j$, $j\ge2$. The stabilizer is connected and acts
+trivially on fiber cohomology by translations, by K\"unneth and evaluation at a point.
+Smooth base change on the product charts identifies the cohomology sheaves with these
+constant systems. The Leray sequence therefore has just base columns $0$ and $2j-1$ by
+purity and homotopy invariance. The only possible differential has length $2j-1$ and
+vanishes on the fiber generators, of degrees at most $2j-3$, hence everywhere. Rank
+one starts with $\mathbb G_m$ or a point. Lifts of the smaller generators and the base
+class give the asserted free basis by the filtration. For the square-zero assertion at
+two, carry this out with compatible coefficients $\ZZ/2^h$ for all $h$. The bases lift
+under reduction by the same filtration, and graded commutativity in the torsion-free
+inverse limit kills the odd squares. This proves the calculation without a choice of
+ring extensions in \eqref{eq:lang}.
+
+Consequently each term at simplicial level $p$ restricts surjectively in every
+geometric degree by K\"unneth. The relative groups there are the kernels. They vanish
+below $2m-1$, and at $2m-1$ they are free on the copies of the last-column class $x_m$
+in the $p+1$ factors. This class is primitive under group multiplication. Its pullback
+restricts to zero on $Y'\times Y'$, so in this degree it is a linear combination of
+the two copies just described. Restricting to the two axes gives coefficients one.
+Inversion thus acts by $-1$. Also $\phi^*x_m=q^m x_m$. On punctured affine space the
+class is identified by the localization boundary with the class supported at the
+origin. Pulling back that complete intersection by the coordinatewise $q$-power map
+gives multiplicity $q^m$, the length of the quotient by the $m$ coordinate $q$-th
+powers.
+
+It follows that $d_1$ from $(0,2m-1)$ is, up to sign, $(1-q^m)x_m$ in the acting
+factor. No higher differential enters this column or leaves this spot for a nonzero
+row. There is only this one spot in total degree $2m-1$. Thus the relative cohomology
+in that degree is canonically identified, via restriction to the object scheme, with
+$\operatorname{ann}_{\Lambda}(q^m-1)x_m$. All lower relative degrees vanish.
+
+\smallskip\noindent\emph{Naturality in the field.} For the extension of degree $r$, the identity on the acting group and the following
+map on objects give a morphism from the $\phi$ action to the $\phi^r$ action,
+\[
+x\longmapsto x\phi(x)\cdots\phi^{r-1}(x).
+\]
+The intermediate factors cancel under twisted conjugation. The object $1$ goes to $1$
+and the stabilizer map is precisely the field inclusion. Primitivity gives pullback
+$x_m\mapsto N_{m,r}x_m$ in column zero, so the same multiplication gives restriction
+from the target annihilator to the source annihilator. Dualize by the perfect pairing
+of $\Lambda/(q^m-1)\Lambda$ with $\operatorname{ann}_{\Lambda}(q^m-1)$ taking $(u,v)$
+to $uv/\ell^h$ in $\mathbb Q/\ZZ$. This duality is exact on finite coefficient groups
+because the normalized relative chains are degreewise finite free
+over $\Lambda$ and the character pairing on $\Lambda$ is perfect.
+Thus cohomological restriction is dual to the homological map. The identity $(q^m-1)N_{m,r}=q^{rm}-1$ gives \eqref{eq:finite} and \eqref{eq:norm}. In
+particular reduction modulo $\ell$ on a nonzero source sends the multiplier to
+$r$.
+\end{proof}
+
+\subsection{Algebraic extensions of finite fields}
+
+\begin{cor}\label{cor:alg} Let $F/\FF_p$ be algebraic, $\ell\ne p$, and
+\[
+u=\sup\{v_\ell(f):\FF_{p^f}\subset F\},\qquad
+e=[F(\mu_\ell):F].
+\]
+For the ranks in Theorem~\ref{thm:finite} both relative groups with coefficients $k$
+vanish below $2m-1$, and
+\begin{equation}\label{eq:algebraic}
+R^X_{m,2m-1}(F)=
+\begin{cases}
+k & u<\infty\ \text{and}\ e\mid m,\\
+0 & \text{otherwise}.
+\end{cases}
+\end{equation}
+In particular the full range $d<2m$ in \emph{all} ranks holds exactly when $u=\infty$.
+In this case it holds with all finite $\ell$-primary coefficients and is sharp for
+nonzero coefficients in every admissible rank divisible by $e$.
+\end{cor}
+
+\begin{proof} Indeed the finite subfields are directed by compositum. On a cofinal set
+the order of $p^f$ modulo $\ell$ equals $e$, by taking a finite subfield containing
+$F\cap\FF_p(\mu_\ell)$. If $u<\infty$, also take $v_\ell(f)=u$. On this set all
+transitions between nonzero lines are isomorphisms by \eqref{eq:norm}. If $u=\infty$
+then each finite subfield can be enlarged by a degree divisible by $\ell$, killing the
+line. The bar chains of each pair commute with filtered unions. This proves
+\eqref{eq:algebraic}, and coefficient exact sequences give the stated vanishing. For
+sharpness with $e=1$ apply Theorem~\ref{thm:detect} with $a=0$. For $e>1$ take $m/e$
+independent cyclic groups acting on blocks by multiplication by a primitive $\ell$-th
+root in $F(\mu_\ell)$. The determinant in each block is one, as in
+Section~\ref{sec:detect}. Over a splitting field the geometric top Chern class on this
+product is a nonzero multiple of the product of the $e$-th powers of its degree-two
+cyclic classes. Its nonvanishing follows from cyclic cohomology or the carry cycles,
+and adding a trivial line kills it. The coefficient argument following
+Theorem~\ref{thm:detect} applies here as well.
+\end{proof}
+
+For example $\bigcup_{j\ge0}\FF_{p^{\ell^j}}$ always has the full range at $\ell$. It
+is proper in $\overline{\FF}_p$ and may lack the primitive $\ell$-th roots, since
+$\operatorname{ord}_\ell(p)$ is prime to $\ell$. This example is independent of the
+splitting assumptions in Theorem~\ref{thm:fixed}.
+
+\paragraph{The defining prime over an infinite union.} When $F$ is an \emph{infinite} algebraic extension of $\FF_p$ both
+groups also have zero positive homology at the defining prime in every rank. For $G$
+this follows already from \cite[Corollary~C]{Finite}. Here is a common elementary
+argument. At $q=p^f$ restrict cohomology to the upper unitriangular Sylow
+$p$-subgroup, injectively by transfer. Its image is invariant under the diagonal
+matrices with entries $t^{m+1-2i}$, $1\le i\le m$, $t\in\FF_q^\times$. Their
+determinant is one. Use the central filtration by superdiagonal height and extend
+coefficients to $\overline{\FF}_p$. Each additive root group in position $i<j$ has
+degree-one weights $-2(j-i)p^a$ for $0\le a<f$, by the Frobenius-linear coordinate
+forms. Its cohomology is generated by those forms together with their degree-two
+Bocksteins for odd $p$ (extend the Bockstein linearly after scalar extension). Hence
+the possible weights in degree $d>0$ are sums of at most $d$ such weights and at least
+one. This follows by the successive extension spectral sequences since the diagonal
+group has order prime to $p$. The absolute values are sums of at most $2(m-1)d$ powers
+of $p$. A positive sum divisible by $p^f-1$ needs at least $f(p-1)$ powers. Reduce
+exponents modulo $f$ and carry cyclically until all digits are below $p$. Each carry
+decreases the number of summands and leaves it positive, so the only possible final
+multiple is $p^f-1$. Thus for fixed $m,d$ there are no invariants when
+$f(p-1)>2(m-1)d$. Rank one is immediate by group order. Taking the union proves the
+assertion.
+
+\section{Complex comparison from a proper subfield}\label{sec:subfield}
+
+\begin{mainthm}\label{thm:subfield} Let $F\subset\CC$ satisfy the splitting hypotheses
+of Theorem~\ref{thm:fixed}. For every $r\ge1$, the inclusion
+\[
+BG_r(F)\longrightarrow BU(r)
+\]
+(where the target denotes the homotopy type of $BG_r(\CC)$) induces an isomorphism on
+homology through $2r$ with finite $\ell$-primary coefficients. If
+$(F^\times)^r=F^\times$, the corresponding assertions hold for $S_r$ and $\PSL_r$,
+with targets $BSU(r)$ and $BPSU(r)$. Only the power map for this one rank is needed in
+this assertion about comparison. In particular all three conclusions hold
+simultaneously at $2,3,5$ over the maximal solvable extension $\mathbb
+Q^{\mathrm{solv}}\subset\CC$.
+\end{mainthm}
+
+\begin{proof} The unit group is $\ell$-divisible and $\mu_\ell\subset F$. The norm
+residue theorem \cite{BK} shows $H^a(F,\mu_\ell^{\otimes a})=0$ for $a>0$, since every
+Milnor symbol is zero modulo $\ell$. All the twists are constant, so this holds with
+any twist. By the motivic-to-$K$-theory spectral sequence \cite[VI,
+Theorems~4.1--4.2]{Kbook} and finite-coefficient motivic comparison in degrees at most
+the weight, together with motivic vanishing above the weight for a field, we obtain
+\[
+E_2^{p,q}=H^{p-q}(F,\mu_\ell^{\otimes(-q)})\quad(q\le p\le0)
+\ \Longrightarrow\ K_{-p-q}(F;\ZZ/\ell),
+\]
+zero elsewhere. On passage to $\CC$ the only remaining groups, at $p=q$, map
+isomorphically. Convergence with finite filtrations in each degree gives an
+equivalence of the connective $K$-theory spectra after smashing with the mod-$\ell$
+Moore spectrum.
+
+For precision, here is why this supplies ordinary stable group homology. Pass to the
+positive connective covers of the two $K$-theory spectra, which removes identical
+$\pi_0=\ZZ$. On their cofiber $D$, multiplication by $\ell$ is an equivalence. The
+space $\Omega^\infty D$ is connected and mod-$\ell$ acyclic in positive degrees.
+Indeed its $\ell$-fold addition is an equivalence but would act as zero on a first
+nonzero positive homology group, by primitivity in that degree. In the fiber sequence
+of infinite loop spaces with this base the monodromy on the fiber homology is trivial.
+Transport is translation by an element of the connected fiber, as follows from the
+connecting action of $\Omega(\Omega^\infty D)$ on the fiber in a sequence of
+group-like spaces. The Serre sequence now gives a homology equivalence of the two zero
+components. By the plus construction these have the homology of $BG_\infty(F)$ and
+$BG_\infty(\CC)$. This argument does not require surjectivity on the integral unit
+groups.
+
+By Theorem~\ref{thm:fixed}, stabilization out of rank $r$ is an isomorphism through
+degree $2r$ since the two relative degrees needed are strictly below $2(r+1)$. Apply
+this at both fields. For the final map from the discrete complex group to the Lie
+group use Suslin's stable comparison \cite[Theorem~9.22]{Dup} and topological
+stabilization through $2r$.
+
+For the determinant we need the rank-one comparison in all degrees. The inclusion
+$F^\times\to\CC^\times$ has uniquely $\ell$-divisible quotient, since $F^\times$ is
+$\ell$-divisible and contains $\mu_\ell$. Its classifying space is mod-$\ell$ acyclic
+in positive degrees by the addition argument. Also the discrete complex torus compares
+in all degrees with the topological one by \cite[Lemma~3]{Mil}. Pull the topological
+determinant fibration back to $BF^\times$. Its total space compares in all degrees to
+$BU(r)$ by the Serre sequence with simply connected original base. Compare the
+discrete determinant fibration to this pullback over the common base. The cone on
+total spaces is zero in homology through $2r+1$ because the comparison is an
+isomorphism through $2r$ and the target has zero odd homology. The fiber cone has
+trivial action by the scalar argument of Section~\ref{sec:det}, using $r$-divisibility
+on the discrete side and trivial topological action. Explicitly, each unit acts
+trivially on the submodule and quotient of the cone homology given by the long exact
+sequence. Its action minus the identity squares to zero. Taking an $\ell$-th root of
+the unit makes the action itself trivial in characteristic $\ell$. The lowest-row
+argument of \eqref{eq:detrow} proves the special linear comparison through $2r$, with
+surjectivity one degree further.
+
+Write $\PSL_r(F)=S_r(F)/\mu_r(F)$. For the projective quotient the central extensions
+give fibrations with these special linear classifying spaces as fibers over
+$K(\mu_r(F),2)$ and $K(\mu_r(\CC),2)$. Their base map is a mod-$\ell$ equivalence,
+since the missing roots have order prime to $\ell$ after taking the quotient of the
+two centers. Indeed $F$ contains all $\ell$-power roots of unity by successive root
+extraction. The classifying spaces in degree two of the prime-to-$\ell$ quotient are
+mod-$\ell$ acyclic by the same addition argument. Pull back once more and apply the
+cone spectral sequence over a simply connected base. This includes $\ell\mid r$.
+Coefficient exact sequences on the cones finish the proof.
+
+Finally $\mathbb Q^{\mathrm{solv}}$ is closed under adjoining all radicals and all
+roots of polynomials of degree at most four. Any finite list of coefficients lies in a
+finite solvable Galois extension of $\mathbb Q$. The relevant splitting groups over it
+are solvable, by adjoining roots of unity before radicals, or by solvability of the
+symmetric groups through degree four. The compositum of the finitely many conjugate
+splitting fields is still solvable over the coefficient field and hence over $\mathbb
+Q$. This field is proper. For example $X^5-4X+2$ is Eisenstein at two and has three
+real roots by its two critical values. The Galois group is transitive of prime degree
+and contains a transposition by complex conjugation. A 5-cycle exists by Cauchy's
+theorem and its conjugates of the transposition form the edges of a connected graph,
+so the group is $S_5$. This proves the example.
+\end{proof}
+
+\subsection{A single proper subfield for any prescribed finite set of primes}
+
+For any $B\ge2$ there is a proper algebraic subfield $F_B\subset\CC$ for which
+Theorem~\ref{thm:subfield} holds in all ranks at every prime $\ell\le B+1$. Take the
+union of all fields obtained from $\mathbb Q$ by a finite tower with each step either
+abelian Galois or of degree at most $B$. These towers form a directed family. After
+base change an abelian Galois step remains abelian Galois and a bounded degree step
+remains bounded. The union splits every polynomial of degree at most $B$ by adjoining
+roots one at a time. It also contains every root of unity and every radical of each
+nonzero element by the cyclotomic and then cyclic extensions. This gives all the
+required power maps.
+
+To check properness take a prime $D>\max(B,4)$. There is a monic rational polynomial
+of degree $D$, Eisenstein at two, with exactly one pair of nonreal roots. Start with
+$(X^2+1)\prod_{i=1}^{D-2}(X-i)$ and perturb its nonleading coefficients within the
+open set of polynomials having this root pattern. Rationals with odd denominators and
+any prescribed residue modulo four are dense in $\mathbb R$, so impose residue two on
+the constant and zero on all other nonleading coefficients. As for the quintic above,
+the splitting group is $S_D$. Restrict the absolute Galois groups of successive fields
+in any tower to this splitting field. The image starts at $S_D$. If it contains $A_D$,
+an abelian Galois step leaves $A_D$ in the image since $A_D$ is perfect. A step of
+degree at most $B$ also leaves $A_D$ there. Indeed the action of $A_D$ on the at most
+$B$ cosets of the new image in the preceding one must be trivial by simplicity and
+$|A_D|>B!$. By induction none of the roots ever belongs to the tower. Thus $F_B$ is
+proper. The construction depends on the prescribed set of primes.
+
+\paragraph{Defining characteristic.} If $F$ satisfies Theorem~\ref{thm:fixed} and
+$\operatorname{char}F=\ell$, it is perfect. In this case $H_i(G_r(F);k)=0$ for
+$0<i\le2r$. Indeed Geisser--Levine as recorded in \cite[VI, Theorem~4.7]{Kbook} gives
+vanishing of positive $K$-theory with mod-$\ell$ coefficients for a perfect field
+(positive mod-$\ell$ Milnor groups vanish). Apply the addition argument to the
+positive connective cover and then Theorem~\ref{thm:fixed}. Thus at the defining prime
+the endpoint $2r$ in absolute homology vanishes too. No optimality at that prime is
+claimed.
+
+\section{The first open complex comparison degree}\label{sec:next}
+
+We now specialize to $\CC$ and $k=\FF_\ell$. To distinguish the following kernels from
+the symbol spaces $U_n(F)$, we write them with a calligraphic letter. For $r\ge1$ let
+$\mathcal U_r$ be the kernel of discrete-to-Lie comparison in degree $2r+1$ for $G_r$.
+Equivalently $\mathcal U_r=H_{2r+1}(G_r(\CC);k)$, since the target is zero. Define,
+using Section~\ref{sec:bars},
+\[
+B_n=L_{n,2n+1},\qquad
+D_n=J_{n,2}\Big/\sum_{j=1}^{n-1}\gamma_j J_{n-j,2}.
+\]
+Here $D_n$ is a quotient of a homology group, distinct from the coefficient module
+$D(V)$. In ordinary Steinberg notation,
+\begin{equation}\label{eq:bottom}
+B_n=H_{n+1}(G_n;\St_n)\Big/
+s\,H_{n+1}(G_{n-1};\St_{n-1})
+\end{equation}
+with the rank-zero term taken as zero. Thus these objects can be described without the
+bar of a differential graded algebra. In \eqref{eq:bottom}, $s$ adds a line by the
+apartment product.
+
+\begin{mainthm}\label{thm:next} The kernels for $S_r$ and $\PSL_r$ are naturally
+identified with $\mathcal U_r$ even when $\ell\mid r$. There are natural isomorphisms
+$B_n\simeq D_n$ and surjections $\mathcal U_{n-1}\twoheadrightarrow B_n$ for $n\ge2$.
+If $B_i=0$ for $2\le i<n$, this last map is an isomorphism. Consequently simultaneous
+comparison in degrees $2r+1$ for ranks $1\le r\le R$ is equivalent to $D_n=0$ for
+$2\le n\le R+1$.
+
+In particular $B_1\simeq k$, $B_2=0$, and $B_3\simeq \mathcal U_2$. In rank three
+there is a short exact sequence
+\begin{equation}\label{eq:rankthree}
+0\longrightarrow
+\frac{(B_1\otimes B_3)\oplus(B_3\otimes B_1)}
+{\overline\Delta L_{4,10}}
+\longrightarrow \mathcal U_3\longrightarrow D_4\longrightarrow0.
+\end{equation}
+Here $\overline\Delta$ is the reduced coproduct of the quotient bialgebra $L$. The
+left term is a quotient of $\mathcal U_2$. Thus the exact degree-seven question is
+vanishing of $D_4$ together with surjectivity of the displayed reduced coproduct.
+Neither vanishing of $D_4$ nor that surjectivity is assumed in deriving the
+sequence.
+\end{mainthm}
+
+\subsection{The first possible kernel}
+We prove Theorem~\ref{thm:next} in three steps.
+
+For each of the three groups comparison is surjective in all degrees by
+\cite[Theorem~1]{Mil}, applied to the corresponding complex Lie group. For a
+comparison map the cone homology in degree $j+1$ is therefore naturally the kernel in
+degree $j$. By Theorem~\ref{thm:range} the cones vanish through $2r+1$. In the
+comparison of determinant fibrations over the same base as in
+Section~\ref{sec:subfield}, the first possible fiber cone group is in degree $2r+2$.
+It is a subspace of the discrete fiber homology with trivial action, by scalar
+conjugation. Thus the cone spectral sequence identifies it with the total cone group
+in that degree. The pullback from the topological base is a homology equivalence on
+total spaces. For the projective quotient the same argument over $K(\mu_r,2)$ has
+simply connected base and identifies the first possible cone groups of the special and
+projective special linear groups. This argument concerns the kernel, including at
+primes where the projective topological target has odd homology.
+
+For $n\ge2$ the long exact sequence for the pair gives
+\begin{equation}\label{eq:chernline}
+0\longrightarrow k\longrightarrow R^G_{n,2n}(\CC)
+\longrightarrow \mathcal U_{n-1}\longrightarrow0.
+\end{equation}
+Indeed $H_{2n-1}(G_n)=0$, and $H_{2n}(G_n)$ compares isomorphically with the compact
+case. The image of $H_{2n}(G_{n-1})$ corresponds to the entire topological
+stabilization image by surjectivity there. The cokernel is one-dimensional, dual to
+the top Chern class by the polynomial description of $H^*(BU(n);k)$. The line in
+\eqref{eq:chernline} is generated by the block product of $n$ copies of a nonzero
+class in $H_2(G_1)$. The restriction of $c_n$ to the torus is the product of the
+degree-two classes, with coefficient one.
+
+\subsection{The second double Steinberg group}
+
+By Theorem~\ref{thm:fixed} and \eqref{eq:firstsplit}, all $Q_i$ vanish over $\CC$, so
+all the $A_i$ vanish by induction on rank. Hence $L_{i,t}=0$ for $i>0$ and $t\le2i$.
+An $L$-letter in the outer bar now contributes at least twice its rank plus two. In total
+degree $2n+2$ on \eqref{eq:tor} the only terms are a single $B_i$ in length one times
+$\gamma_{n-i}$. No product of two positive $L$-ranks can affect indecomposables this
+low. No differential hits these terms. Indeed a possible incoming source in degree
+$2n+3$ again has at most one $L$-letter and is a product of a divided power and a
+length-one class. Its differential vanishes by the product rule, as does every
+outgoing differential on the displayed terms. Using the canonical length-one lifts and
+multiplying in the abutment as in \eqref{eq:firstsplit} gives
+\begin{equation}\label{eq:secondsplit}
+J_{n,2}\simeq\bigoplus_{i=1}^n\gamma_{n-i} B_i,\qquad D_n\simeq B_n.
+\end{equation}
+
+\subsection{The filtration of the relative group}
+
+In Lemma~\ref{lem:cobar} the chain terms computing the second page in total degree
+$2n$ and length $p$ are
+\begin{equation}\label{eq:words}
+\bigoplus_{i_1+\cdots+i_p=n,\ i_j>0}
+B_{i_1}\otimes\cdots\otimes B_{i_p}.
+\end{equation}
+All smaller total degrees are empty. The second-page terms here are quotients by the
+first cobar boundaries. Each higher differential increases length by its page number
+and decreases total degree by one. Consequently length one is $B_n$ through the
+limiting page, with no incoming or outgoing differential. Length two is exactly
+\[
+\left(\bigoplus_{i+j=n,\ i,j>0} B_i\otimes B_j\right)
+\Big/ \overline\Delta L_{n,2n+2}
+\]
+through the limiting page. Indeed there is no higher incoming source of positive rank,
+and the first cobar boundary comes from the single indicated letter. Both output
+degrees are odd, so the cobar sign on the components of the reduced coproduct is
+uniform.
+
+The extreme length $n$ is exactly the line of \eqref{eq:chernline}. To see survival
+without a collapse assumption, use the chain model of Lemma~\ref{lem:cobar}. The
+desuspension of an inner one-letter bar on a rank-one degree-two cycle is a cobar
+cycle of length one, since its reduced coproduct vanishes. Its $n$-fold concatenation
+has length $n$ and maps under the counit to the block product detecting $c_n$. Its
+image in the relative group is therefore nonzero and lies in this final filtration
+step. The bound of one on the dimension follows from \eqref{eq:words} and
+$B_1=H_2(G_1)=k$.
+
+Removing the last step leaves the decreasing filtration of $\mathcal U_{n-1}$ and
+proves the surjection onto $B_n$. If the smaller $B_i$ with $i\ge2$ vanish, the
+intervening lengths are empty. In rank one torus comparison gives $\mathcal U_1=0$,
+whence $B_2=0$. For $n=3$ this gives $B_3\simeq \mathcal U_2$, in agreement with the
+scalar quotient of Proposition~\ref{prop:boundary}. For $n=4$ length three vanishes
+because every partition of four into three positive parts contains a two. The two
+remaining pieces give \eqref{eq:rankthree}. Each $B_i$ is primitive in $L$ for degree
+reasons. The coproduct of the product of $b\in B_1$ and $z\in B_3$ therefore has
+reduced part $b\otimes z-z\otimes b$. Thus one order alone spans the quotient in
+\eqref{eq:rankthree}, also at two. This proves Theorem~\ref{thm:next}.
+
+Formula \eqref{eq:rankthree} leaves the degree-seven comparison for complex rank three
+open. For instance if the rank-two degree-five kernel vanishes, the remaining test
+becomes $J_{4,2}=\gamma_3 B_1$. The line $\gamma_3 B_1$ must be retained even at
+primes dividing the rank.
+
 \appendix
 \section{Menet's cycle after extension of scalars}\label{app:cycle}
 A single torsion class need not contribute to the group in \eqref{eq:boundary}.
@@ -1412,7 +2614,6 @@ since dually the degree-three generator is the product of a character
 and a degree-two class, and the character vanishes on cubes.
 By the shift, $Tz$ dies in the larger orbit complex. Projecting
 to all projective orbits kills $4[Z_{c_3}]$ modulo three.
-
 
 \smallskip\noindent\emph{Explicit fillings.}
 For $\ell\ne3$ the seven-letter chain $3^{-1}B$ fills $z$,
@@ -1534,8 +2735,26 @@ rank $512$. The general induction, specialization, spectral sequences,
 comparison inputs and uniform filling argument are mathematical
 proofs outside the scope of the finite computations.
 
+\paragraph{Field calculations and formal scope.}
+The program also checks selected deformations over $\FF_2(t)$,
+binary shuffle ranks, cyclic pairings, arithmetic of the finite-field
+multipliers and the twisted action over $\FF_4$. Its bar and cobar
+calculation uses an exterior generator times a polynomial algebra.
+It tests the signs and dimensions in that model. It does not identify
+the Steinberg bialgebra, establish descent or permanence, or determine
+the terms of \eqref{eq:rankthree}. The extension and comparison
+theorems rely on the proofs above.
+
+A separate Lean~4 development treats selected rank-three symbol
+relations, cyclic and torus chains, and abstract cone and filtration
+lemmas. For example, the filtered exactness result assumes total
+fillings and a hypothesis on the support of the graded obstructions.
+It does not construct the filtration for the linear groups.
+Theorems A--C have no complete formal proof in that development.
+None of Theorems D--J is claimed as a Lean~4 result.
+
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \begingroup
 \begin{thebibliography}{99}
@@ -1580,6 +2799,12 @@ Duke Math. J. \textbf{174} (2025), no.~14, 2927--3046.
 \emph{The Goncharov Lie coalgebra of a field}, \arxiv{2606.23863}.
 \bibitem{Tate} A. Kupers, D. Rudenko and I. Sierra,
 \emph{Mixed Tate motives over number fields}, \arxiv{2608.26392}.
+\bibitem{Local} K. S. Kedlaya,
+\href{https://kskedlaya.org/cft/sec_tatethm.html}{\emph{Notes on Class Field Theory}},
+local class field theory and the invariant map.
+\bibitem{KMT} K. Kuribayashi, M. Mimura and M. Tezuka,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1140-4.pdf}{RIMS K\^oky\^uroku \textbf{1140}, article 4},
+\S\S1--2 (Lang action and descent).
 \bibitem{Men} J. Menet,
 \emph{The Degree-4 Dupont-Sah Two-Obstruction Wall, an Exact Order-3
 Cycle over $\mathbb Q(\zeta_3)$, and a Torsion-Reduction Law in
@@ -1592,12 +2817,22 @@ Comment. Math. Helv. \textbf{58} (1983), 72--85.
 \emph{Homology of $\GL_n$ over algebraically closed fields},
 J. Lond. Math. Soc. (2) \textbf{76} (2007), no.~3, 605--621.
 \doi{10.1112/jlms/jdm081}. Numbering as in \arxiv{math/0703337}.
+\bibitem{Quillen} D. Quillen,
+\emph{On the cohomology and $K$-theory of the general linear groups over a finite field},
+Ann. of Math. (2) \textbf{96} (1972), no.~3, 552--586. \doi{10.2307/1970825}.
 \bibitem{SusA} A. A. Suslin,
 \emph{On the $K$-theory of algebraically closed fields},
 Invent. Math. \textbf{73} (1983), no.~2, 241--245. \doi{10.1007/BF01394024}.
 \bibitem{SusL} A. A. Suslin,
 \emph{On the $K$-theory of local fields},
 J. Pure Appl. Algebra \textbf{34} (1984), nos.~2--3, 301--318. \doi{10.1016/0022-4049(84)90043-4}.
+\bibitem{Chern} C. Weibel,
+\href{https://sites.math.rutgers.edu/~weibel/archive/papers-dir/chernclass.pdf}{\emph{\'Etale Chern classes at the prime 2}}, \S2.
+\bibitem{BK} C. Weibel,
+\href{https://sites.math.rutgers.edu/~weibel/papers-dir/BK.pdf}{\emph{The norm residue isomorphism theorem}}.
+\bibitem{Kbook} C. Weibel,
+\href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.VI.pdf}{\emph{The $K$-book: An Introduction to Algebraic $K$-theory}},
+Graduate Studies in Mathematics \textbf{145}, American Mathematical Society, 2013, Chapter VI.
 \end{thebibliography}
 \endgroup
 \end{document}

@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Offline finite checks for sharp stability and low-rank comparison.
 
-Use Python 3.9 or later with assertions enabled. The first suite checks
+Use Python 3.8 or later with assertions enabled. The first suite checks
 rank-three identities and finite group examples. The second suite tests
 the general formulas and constructs the finite projective filling.
+The final suite tests field extensions, filtration models and degree bounds.
 """
 
 from collections import Counter, defaultdict
-from functools import lru_cache
+from fractions import Fraction
+from functools import lru_cache, reduce
 from itertools import permutations, product, combinations, combinations_with_replacement
-from math import gcd, comb, prod
+from math import gcd, comb, prod, factorial
 from random import Random
 
 
@@ -103,7 +105,7 @@ def cross(a, b):
 
 
 def line(v):
-    g = gcd(*v)
+    g = reduce(gcd, v, 0)
     assert g
     if next(a for a in v if a) < 0:
         g = -g
@@ -2688,8 +2690,697 @@ def main():
     check_cells()
     check_scalar()
     nine_fill()
-    print("PASS")
+
+
+# Field extensions, filtration models and the next comparison kernel.
+@lru_cache(None)
+def edge_trees(order):
+    """Integer recurrence for the signed edge words, retaining each signed term."""
+    if len(order) == 1:
+        return (((), 1),)
+    result = []
+
+    def leaf(i, j, sign):
+        edge = tuple(sorted((order[i], order[j])))
+        for word, c in edge_trees(order[:i] + order[i+1:]):
+            result.append((word + (edge,), sign*c))
+
+    leaf(len(order)-1, 0, 1)
+    for i in range(1, len(order)-1):
+        leaf(i, i+1, 1)
+        leaf(i+1, i, -1)
+    return tuple(result)
+
+
+@lru_cache(None)
+def word_shuffles(a, b):
+    if not a or not b:
+        return (a+b,)
+    return (tuple((a[0],)+w for w in word_shuffles(a[1:], b)) +
+            tuple((b[0],)+w for w in word_shuffles(a, b[1:])))
+
+
+def check_edge_trees():
+    cases = 0
+    for n in range(1, 7):
+        I = tuple(range(n+1))
+        ts = edge_trees(I)
+        assert sum(c for w, c in ts) == 1
+        assert [(w, c) for w, c in ts if all(0 in e for e in w)] == [
+            (tuple((0, i) for i in I[1:]), 1)]
+        balances = Counter()
+        for w, c in ts:
+            # Leaf removal checks the unimodular tree coordinate change.
+            edges = list(w)
+            assert len(set(edges)) == n
+            while edges:
+                deg = Counter(i for e in edges for i in e)
+                leaf = next(i for i in deg if i != 0 and deg[i] == 1)
+                edges.remove(next(e for e in edges if leaf in e))
+            for j in range(n-1):
+                a, b = w[j:j+2]
+                union = tuple(sorted(set(a+b)))
+                plane = union if len(union) == 3 else tuple(sorted((a, b)))
+                env = (w[:j], w[j+2:], plane)
+                balances[env, a] -= c
+                balances[env, b] += c
+            cases += 1
+        assert not any(balances.values())
+        if n <= 5:
+            for j in range(1, n):
+                x, y = I[1:j+1], I[j+1:]
+                check = Counter()
+                for p in word_shuffles(x, y):
+                    for w, c in edge_trees((0,)+p):
+                        check[w] += c
+                for u, a in edge_trees((0,)+x):
+                    for v, b in edge_trees((0,)+y):
+                        for w in word_shuffles(u, v):
+                            check[w] -= a*b
+                assert not any(check.values())
+    print("Signed trees, balance and leaf removal:", cases, "terms. Shuffle splits through rank 5.")
+
+
+@lru_cache(None)
+def valuations(x):
+    if not x:
+        return ()
+    res = []
+    for p in (2, 3, 5):
+        a, b = abs(x.numerator), x.denominator
+        v = 0
+        while a % p == 0:
+            v += 1
+            a //= p
+        while b % p == 0:
+            v -= 1
+            b //= p
+        if v:
+            res.append((p, v))
+    return tuple(res)
+
+
+def tensors(letters):
+    for choice in product(*letters):
+        c = 1
+        for p, v in choice:
+            c *= v
+        yield tuple(p for p, v in choice), c
+
+
+def tensor_identity(x, y):
+    # Check the exact integer identity BEFORE quotienting by shuffles.
+    n = len(x)-1
+    edges = tuple(combinations(range(n+1), 2))
+    dif = lambda z: {(i, j): z[j]-z[i] for i, j in edges}
+    X, Y = dif(x), dif(y)
+    assert all(X[e] or not Y[e] for e in edges)
+    ts = edge_trees(tuple(range(n+1)))
+    err = Counter()
+    for word, c in ts:
+        if all(Y[e] for e in word):
+            R = dif((0,)+tuple(Fraction(X[e], Y[e]) for e in word))
+            for sub, s in ts:
+                for label, d in tensors([valuations(R[e]) for e in sub]):
+                    err[label] += c*s*d
+        for i in range(n+1):
+            letters = ([valuations(Y[e] or X[e]) for e in word[:i][::-1]] +
+                       [valuations(X[e]) for e in word[i:]])
+            for label, d in tensors(letters):
+                for z in word_shuffles(label[:i], label[i:]):
+                    err[z] -= c*(-1)**i*d
+    assert not any(err.values()), (x, y, err.most_common(2))
+
+
+def check_tensors():
+    rng = Random(771220)
+    cases = 0
+    for n in range(1, 5):
+        for i in range(45 if n < 4 else 14):
+            x = tuple(rng.sample(range(-20, 30), n+1))
+            y = tuple(rng.randrange(1+i % (n+2)) for _ in x)
+            tensor_identity(x, y)
+            tensor_identity(y, tuple(3*a-1 for a in y))
+            cases += 2
+    print("Integral decomposition with rational valuations:", cases, "pairs.")
+
+
+# F_2[t] is represented by bit vectors, with t coded by 2.
+def binary_product(a, b):
+    r = 0
+    while b:
+        if b & 1:
+            r ^= a
+        b >>= 1
+        a <<= 1
+    return r
+
+
+def square(a):
+    return binary_product(a, a)
+
+
+def binary_divide(a, b):
+    assert b
+    q = 0
+    while a.bit_length() >= b.bit_length():
+        shift = a.bit_length()-b.bit_length()
+        q ^= 1 << shift
+        a ^= b << shift
+    return q, a
+
+
+@lru_cache(None)
+def factors(a):
+    """Parity vector of all monic irreducible factors, exact trial division."""
+    assert a
+    b = 2
+    parity = set()
+    while 2*(b.bit_length()-1) <= a.bit_length()-1:
+        q, rem = binary_divide(a, b)
+        if rem == 0:
+            parity.symmetric_difference_update((b,))
+            a = q
+        else:
+            b += 1
+    if a != 1:
+        parity.symmetric_difference_update((a,))
+    return frozenset(parity)
+
+
+def check_imperfect():
+    # pi=t. Choose b,c in K=F_2(t^2), a=(t^2+bc)/(b+c).
+    # Clear the common square denominator D=b+c for the input and every edge.
+    K = tuple(square(i) for i in range(8))
+    cases = distinct = repeated = 0
+    for b, c in combinations(K, 2):
+        D = b ^ c
+        N = square(2) ^ binary_product(b, c)
+        assert binary_product(D, 2) ^ N == binary_product(2 ^ b, 2 ^ c)
+        assert not factors(D)
+        assert factors(binary_product(D, 2) ^ N) == factors(2 ^ b) ^ factors(2 ^ c)
+        for n in range(1, 6):
+            ts = edge_trees(tuple(range(n+1)))
+            for slot in range(n):
+                for mode in (0, 1):
+                    tail = [K[(i if mode else 0)] for i in range(n)]
+                    tail[slot] = None
+                    if any(binary_product(D, d) == N for d in tail if d is not None):
+                        continue
+                    # At t=pi every cross-edge at the moving slot is nonzero.
+                    values = [binary_product(D, 2)] + [N if d is None else binary_product(D, d) for d in tail]
+                    assert all(values[j] != N for j in range(n+1) if j != slot+1)
+                    for i in range(1, n+1):
+                        if i != slot+1:
+                            assert not factors(values[i] ^ N)
+                    # Divisor of the T-deformation mod 2, including all
+                    # moving-to-fixed edges with an inseparable double root.
+                    labels = {}
+                    for i, j in combinations(range(n+1), 2):
+                        if i == 0:
+                            labels[i, j] = (b, c) if j == slot+1 else (tail[j-1],)
+                        else:
+                            if slot+1 in (i, j):
+                                d = tail[(j if i == slot+1 else i)-1]
+                                # D*(a + (T^2 - pi^2)/D - d) = T^2 + bc + Dd.
+                                k0 = binary_product(b, c) ^ binary_product(D, d)
+                                assert not k0 or not factors(k0)
+                            labels[i, j] = ()
+                    actual = Counter()
+                    for w, sign in ts:
+                        for z in product(*(labels[e] for e in w)):
+                            actual[z] += sign
+                    expected = Counter(tuple(x if z is None else z for z in tail)
+                                       for x in (b, c))
+                    assert actual == expected
+                    distinct += int(len(set(values)) == n+1)
+                    repeated += int(len(set(values)) != n+1)
+                    cases += 1
+    assert distinct and repeated
+    print("Quadratic deformation over F2(t):", cases,
+          "cases including", repeated, "with repeated fixed entries.")
+
+
+def sparse_rank(rows, p):
+    basis = {}
+    for row in rows:
+        row = {i: a % p for i, a in row.items() if a % p}
+        while row:
+            i = min(row)
+            if i not in basis:
+                inv = pow(row[i], -1, p)
+                basis[i] = {j: (a*inv) % p for j, a in row.items()}
+                break
+            mul0 = row[i]
+            for j, v in basis[i].items():
+                t = (row.get(j, 0)-mul0*v) % p
+                if t:
+                    row[j] = t
+                else:
+                    row.pop(j, None)
+    return len(basis)
+
+
+def check_shuffles():
+    # Compare with primitive rank in the tensor Hopf algebra: transpose
+    # the reduced unshuffle coproduct computed by separate subset enumeration.
+    dims = []
+    for n in range(1, 8):
+        words = tuple(product(range(2), repeat=n))
+        rows = []
+        for i in range(1, n):
+            for w in words:
+                rows.append(Counter(word_shuffles(w[:i], w[i:])))
+        a = len(words)-sparse_rank(rows, 2)
+        coproduct = []
+        for w in words:
+            row = Counter()
+            for mask in range(1, 2**n-1):
+                u = tuple(t for j, t in enumerate(w) if (mask >> j) & 1)
+                v = tuple(t for j, t in enumerate(w) if not (mask >> j) & 1)
+                row[u, v] += 1
+            coproduct.append(row)
+        assert a == len(words)-sparse_rank(coproduct, 2)
+        dims.append(a)
+    assert dims == [2, 3, 2, 6, 6, 11, 18]
+    print("Binary shuffle quotient dimensions, lengths 1..7:", dims)
+
+
+@lru_cache(None)
+def hopf_words(m):
+    if m == 0:
+        return ((),)
+    return tuple(((a, r-a),)+rest
+                 for r in range(1, m+1) for a in (0, 1)
+                 for rest in hopf_words(m-r))
+
+
+def bar_diff(w, mode):
+    # Example H=exterior(s) tensor polynomial(t), |s|=1, |t|=2.
+    # mode 'bar' merges, mode 'cobar' splits with binomial coefficients.
+    out = Counter()
+    sign = 1
+    for i, (a, b) in enumerate(w):
+        if mode == "bar":
+            if i+1 < len(w):
+                c, d = w[i+1]
+                if a+c < 2:
+                    z = w[:i]+((a+c, b+d),)+w[i+2:]
+                    out[z] += sign*(-1)**a
+        else:
+            for u in range(a+1):
+                for v in range(b+1):
+                    if u+v == 0 or u+v == a+b:
+                        continue
+                    z = w[:i]+((u, v), (a-u, b-v))+w[i+1:]
+                    if z[0] != (1, 0):
+                        out[z] += sign*(-1)**u*comb(b, v)
+        sign *= (-1)**(a+1)
+    return out
+
+
+def check_hopf():
+    tests = 0
+    for m in range(1, 8):
+        for mode in ("bar", "cobar"):
+            chains = defaultdict(list)
+            diff = {}
+            for w in hopf_words(m):
+                if mode == 'cobar' and w[0] == (1, 0):
+                    continue
+                letters_s = sum(a for a, b in w)
+                chains[letters_s, len(w)].append(w)
+                diff[w] = bar_diff(w, mode)
+            for w in diff:
+                square0 = Counter()
+                for z, c in diff[w].items():
+                    for t, d in diff[z].items():
+                        square0[t] += c*d
+                assert not any(square0.values())
+            direction = -1 if mode == 'bar' else 1
+            for p in (2, 3, 5):
+                ranks = {k: sparse_rank([diff[w] for w in ws], p)
+                         for k, ws in chains.items()}
+                for (s, r), ws in chains.items():
+                    dim = len(ws)-ranks[s, r]-ranks.get((s, r-direction), 0)
+                    assert dim >= 0
+                    if mode == 'cobar':
+                        # Positive s is precisely the kernel of projection to L.
+                        if s:
+                            assert dim == 0
+                    else:
+                        # Tor_exterior = divided powers. Tor_polynomial = exterior.
+                        assert dim == int((s == m or s == m-1) and r == m)
+                    tests += 1
+    print("Bar and relative cobar model over primes 2,3,5:", tests, "graded dimensions.")
+
+
+def check_filtration():
+    cases = 0
+    for n in range(1, 129):
+        h = n.bit_length()
+        assert 2**(h-1) <= n < 2**h
+        # Tor page: result of taking r divided-power letters and t L-letters.
+        for r in range(n+1):
+            for t in range(n-r+1):
+                if not t and r != n:
+                    continue
+                minimum = 2*n+t
+                if minimum <= 2*n+2 and r+t >= 3:
+                    assert r > 0 and t <= 2
+                if minimum <= 2*n+1 and t:
+                    assert t == 1
+                cases += 1
+        for d in range(2*n):
+            for length in range(1, n+1):
+                # If the sum of nonnegative excesses is smaller
+                # than the number of letters, one factor is diagonal.
+                excess = d+length-2*n
+                if excess >= 0:
+                    assert excess < length
+                    assert length >= 2*n-d
+        b = n*h
+        previous = 0
+        for d in range(2*n):
+            assert (1 << d)*(b+1) == b+1+previous
+            previous += (1 << d)*(b+1)
+        # A shift on an n-step decreasing filtration can persist for n-1 steps.
+        start = tuple(range(n))
+        for _ in range(n-1):
+            start = tuple(a+1 for a in start if a+1 < n)
+        assert start == (n-1,)
+        assert not tuple(a+1 for a in start if a+1 < n)
+    print("Tor source, cobar excess and determinant recurrences through rank 128:", cases, "lengths.")
+
+
+def normalized_boundary(w, p):
+    row = Counter()
+    if 0 in w:
+        return row
+    for i in range(len(w)+1):
+        if i == 0:
+            z = w[1:]
+        elif i == len(w):
+            z = w[:-1]
+        else:
+            z = w[:i-1] + ((w[i-1]+w[i]) % p,) + w[i+1:]
+        if 0 not in z:
+            row[z] += (-1)**i
+    return row
+
+
+def check_carries():
+    checks = 0
+    for p in (2, 3, 5, 7, 11):
+        for a, b, c in product(range(p), repeat=3):
+            assert ((a+b)//p + ((a+b) % p+c)//p ==
+                    (b+c)//p + (a+(b+c) % p)//p)
+        for d in range(1, 4):
+            boundary, total = Counter(), 0
+            for indices in product(range(p), repeat=d):
+                w = tuple(z for j in indices for z in (j, 1))
+                boundary.update(normalized_boundary(w, p))
+                total += int(all((j+1)//p for j in indices))
+            assert total == 1 and all(a % p == 0 for a in boundary.values())
+            if d == 1:
+                assert +boundary == Counter({(1,): p}) and not -boundary
+            if d == 2:
+                assert +boundary == Counter({(1, j, 1): p for j in range(1, p)})
+                assert not -boundary
+            checks += 1
+        # SL polynomial as a formal monomial sum even over the two-element field.
+        for b in range(2, 25):
+            poly = Counter()
+            for i in range(b-1):
+                power = [1]*(b-1)
+                power[i] += 1
+                poly[tuple(power)] -= 1
+            assert poly[(2,)+(1,)*(b-2)] % p != 0
+    print("Normalized bar cycles with carry powers:", checks, "and SL monomials through 24.")
+
+
+def order(q, p):
+    x = 1
+    for n in range(1, p):
+        x = x*q % p
+        if x == 1:
+            return n
+    raise ValueError("not a unit")
+
+
+def valuation_int(x, p):
+    assert x
+    n = 0
+    while x % p == 0:
+        x //= p
+        n += 1
+    return n
+
+
+def check_finite():
+    count = 0
+    for q, p in product((2, 3, 4, 5, 7, 8, 9, 11, 16, 25, 27, 49),
+                        (2, 3, 5, 7, 11, 13, 17)):
+        if not q % p:
+            continue
+        e = order(q, p)
+        weights = [pow(q, i, p) for i in range(e)]
+        if e > 1:
+            assert sum(weights) % p == 0
+        # Single mixed coefficient is the sum over the e possible lines.
+        mixed = 0
+        for i, a in enumerate(weights):
+            value = a
+            for j, w in enumerate(weights):
+                if i != j:
+                    value = value*w % p
+            mixed += value
+        assert mixed % p
+        # Reconstruct the low ranks of the stabilization cokernel algebra.
+        bound = 20
+        series = Counter({(0, 0): 1})
+        for i in range(1, bound//e+1):
+            for exterior in (False, True):
+                step = 2*i*e - int(exterior)
+                nxt = Counter()
+                for (n, d), v in series.items():
+                    top = min((bound-n)//e, (2*bound-d)//step)
+                    if exterior:
+                        top = min(top, 1)
+                    for j in range(top+1):
+                        nxt[n+e*j, d+step*j] += v
+                series = nxt
+        for m in range(1, bound+1):
+            for d in range(2*m):
+                assert series[m, d] == int(m % e == 0 and d == 2*m-1)
+            if e > 1:
+                h = m//e
+                assert sum(valuation_int(q**i-1, p) for i in range(1, m+1)) == (
+                    h*valuation_int(q**e-1, p)+valuation_int(factorial(h), p))
+            if m % e == 0:
+                for r in range(1, 25):
+                    assert order(q**r, p) == e//gcd(r, e)
+                    assert sum(pow(q, j*m, p) for j in range(r)) % p == r % p
+                    count += 1
+    print("Cross-characteristic finite-field rank and restriction tests:", count)
+
+
+
+def check_finite_power():
+    """Dual of the first relative equalizer, with prime powers and tower maps."""
+    cases = killed = 0
+    for q, ell in product((2, 3, 4, 5, 7, 9, 16, 25), (2, 3, 5, 7)):
+        if q % ell == 0:
+            continue
+        for h in range(1, 4):
+            mod = ell**h
+            for m in range(1, 10):
+                a = pow(q, m, mod)
+                src = gcd(a-1, mod)
+                ker = {v for v in range(mod) if (a-1)*v % mod == 0}
+                assert ker == set(range(0, mod, mod//src))
+                for r in range(1, 13):
+                    b = pow(a, r, mod)
+                    dst = gcd(b-1, mod)
+                    N = sum(pow(a, j, mod) for j in range(r)) % mod
+                    assert N*(a-1) % mod == (b-1) % mod
+                    # Pullback on annihilators, dual map on quotients.
+                    ker2 = [v for v in range(mod) if (b-1)*v % mod == 0]
+                    assert len(ker2) == dst
+                    assert N*src % dst == 0
+                    assert all(N*v % mod in ker for v in ker2)
+                    # Recover the image of 1 purely from paired characters.
+                    image = [u for u in range(dst)
+                             if all((u*v - (N*v % mod)) % mod == 0 for v in ker2)]
+                    assert image == [N % dst]
+                    if src > 1:
+                        assert (image[0] == 0) == (N == 0)
+                        if h == 1:
+                            assert image[0] == r % ell
+                        killed += int(image[0] == 0)
+                    for s in (2, 3, 5):
+                        via = N*sum(pow(b, j, mod) for j in range(s))
+                        direct = sum(pow(a, j, mod) for j in range(r*s))
+                        assert (direct-via) % mod == 0
+                    cases += 1
+    assert killed
+    print("Prime-power equalizer, duality and tower maps:", cases,
+          "including", killed, "zero maps from nonzero sources.")
+
+
+def check_lang():
+    """Test the twisted-action map on all 2 by 2 invertible matrices over F4."""
+    def times(a, b):
+        v = binary_product(a, b)
+        return v ^ 7 if v & 4 else v  # t^2+t+1=0
+
+    def mm(M, N):
+        a, b, c, d = M
+        e, f, g, h = N
+        return (times(a, e) ^ times(b, g), times(a, f) ^ times(b, h),
+                times(c, e) ^ times(d, g), times(c, f) ^ times(d, h))
+
+    def phi(M):
+        return tuple(times(x, x) for x in M)
+
+    def det(M):
+        a, b, c, d = M
+        return times(a, d) ^ times(b, c)
+
+    def inv(M):
+        a, b, c, d = M
+        s = times(det(M), det(M))
+        return tuple(times(s, x) for x in (d, b, c, a))
+
+    G = [v for v in product(range(4), repeat=4) if det(v)]
+    one = (1, 0, 0, 1)
+    assert len(G) == 180 and sum(det(v) == 1 for v in G) == 60
+    assert sum(phi(v) == v for v in G) == 6
+    norm = {x: mm(x, phi(x)) for x in G}
+    count = 0
+    for g in G:
+        z = inv(g)
+        assert mm(g, z) == one and phi(phi(g)) == g
+        for x in G:
+            y = mm(mm(g, x), phi(z))
+            assert norm[y] == mm(mm(g, norm[x]), z)
+            count += 1
+    print("Twisted-conjugation norm identity for GL2(F4):", count, "pairs.")
+
+
+def check_characteristic():
+    # Minimum number of p-powers summing to zero in Z/(p^f-1).
+    # Test by iterating reachable residues, independently of cyclic carries.
+    from collections import deque
+    cases = 0
+    for p in (2, 3, 5, 7):
+        for f in range(1, 11):
+            n = p**f - 1
+            if n > 15000:
+                break
+            costs = {}
+            queue = deque([(0, 0)])
+            steps = [p**i for i in range(f)]
+            while queue and 0 not in costs:
+                x, dist = queue.popleft()
+                for s in steps:
+                    y = (x+s) % n
+                    if y not in costs:
+                        costs[y] = dist+1
+                        queue.append((y, dist+1))
+            assert costs[0] == f*(p-1)
+            cases += 1
+    print("Defining-characteristic weight bounds by shortest paths:", cases, "fields.")
+
+
+def check_subfield():
+    # X^5 - 4X + 2, three sign changes and Eisenstein at 2.
+    coeffs = (2, -4, 0, 0, 0, 1)
+    assert coeffs[-1] % 2 and all(v % 2 == 0 for v in coeffs[:-1])
+    assert coeffs[0] % 4 == 2
+    values = [sum(c*x**i for i, c in enumerate(coeffs)) for x in range(-2, 3)]
+    assert all(values) and sum(x*y < 0 for x, y in zip(values, values[1:])) == 3
+    # The derivative 5X^4-4 has exactly two real roots.
+    assert [i*a for i, a in enumerate(coeffs)][1:] == [-4, 0, 0, 0, 5]
+    for n in (5, 7):
+        cycle = tuple(range(1, n))+(0,)
+        for gap in range(1, n):
+            trans = list(range(n))
+            trans[0], trans[gap] = gap, 0
+            seen = set()
+            todo = [tuple(range(n))]
+            while todo:
+                w = todo.pop()
+                if w not in seen:
+                    seen.add(w)
+                    for generator in (cycle, trans):
+                        todo.append(tuple(generator[i] for i in w))
+            assert len(seen) == factorial(n)
+    print("Solvable-field example: Eisenstein, signs and permutation closures in S5, S7.")
+
+
+def check_next_degree():
+    """Check the degree bounds and exterior signs for the next comparison kernel."""
+    # Enumerate compositions after removing the zero factor B_2.
+    @lru_cache(None)
+    def parts(n):
+        if n == 0:
+            return ((),)
+        return tuple((i,)+rest for i in range(1, n+1) if i != 2
+                     for rest in parts(n-i))
+
+    cases = 0
+    for n in range(1, 18):
+        for word in parts(n):
+            assert sum((2*i+1)-1 for i in word) == 2*n
+            assert (len(word) == n) == (set(word) == {1})
+            if len(word) not in (1, n):
+                assert any(3 <= i < n for i in word)
+            cases += 1
+        for j in range(n+1):
+            for t in range(n-j+1):
+                if not t and j != n:
+                    continue
+                # j divided-power letters and t positive L letters.
+                if 2*n + 2*t <= 2*n + 3:
+                    assert t <= 1
+    assert set(parts(3)) == {(3,), (1, 1, 1)}
+    assert set(parts(4)) == {(4,), (1, 3), (3, 1), (1, 1, 1, 1)}
+    for ell in (2, 3, 5, 7):
+        for dim in range(1, 16):
+            # Primitive classes of odd degrees 3 and 7, reduced coproduct
+            # of their product in a graded tensor product algebra.
+            relations = []
+            for i in range(dim):
+                rel = Counter()
+                for l, r in product((0, 1), repeat=2):
+                    if l != r:
+                        rel[l*dim+i] += (-1)**(3*7*int(l > r))
+                relations.append(rel)
+            assert sparse_rank(relations, ell) == dim
+            first_order = [{i: 1} for i in range(dim)]
+            assert sparse_rank(relations+first_order, ell) == 2*dim
+    print("Next-degree cobar lengths and primitive product signs:", cases,
+          "compositions through rank 17.")
+
+
+def check_fields():
+    check_edge_trees()
+    check_tensors()
+    check_imperfect()
+    check_shuffles()
+    check_hopf()
+    check_filtration()
+    check_carries()
+    check_finite()
+    check_finite_power()
+    check_lang()
+    check_characteristic()
+    check_subfield()
+    check_next_degree()
 
 
 if __name__ == "__main__":
     main()
+    check_fields()
+    print("PASS")
