@@ -1,52 +1,60 @@
-# Degree-four Friedlander–Milnor comparison for SL₂(ℂ) and homological stability of slope 7/4
+# Sharp homological stability over algebraically closed fields and Friedlander–Milnor comparison
 
 **Peiwei Wu and Qian Peng**  
 December 27, 2026
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Checksums](SHA256SUMS.txt)
 
 ## Results
 
-- **Theorem A** establishes comparison through degree four for SL₂(ℂ), GL₂(ℂ) and PSL₂(ℂ) at every prime. The fourth integral homology of the discrete group SL₂(ℂ) is divisible.
-- **Theorem B** gives relative vanishing for consecutive general and special linear groups over an algebraically closed field of characteristic different from ℓ, with coefficients in 𝔽ℓ, whenever `4d < 7m`. Here m is the larger rank. Over ℂ the comparison in rank n holds for `4(i+1) < 7(n+1)` with finite abelian coefficients.
-- **Theorem C** gives étale comparison in that range and a uniform, existential support bound for fillings of bar boundaries.
+Write Gₘ = GLₘ(F), Sₘ = SLₘ(F), and k = 𝔽ℓ. Groups of points are discrete, rank zero is trivial, and stabilization adds a trivial line.
 
-The proof identifies the stabilization kernel with first homology of the double Steinberg module in rank three. Sections 2–4 compute the action of duality and give a separate square identity at two. Section 5 uses relative algebra degree six to propagate the result. Section 7 treats ordered configurations. Appendix A studies the degree-five witness in [Julien Menet’s December 25, 2026 preprint](https://doi.org/10.5281/zenodo.25618794). Over ℂ the witness retains order three integrally and vanishes modulo three.
+- **Theorem A** gives Friedlander–Milnor comparison through degree four for SL₂(ℂ), GL₂(ℂ) and PSL₂(ℂ). The integral fourth homology of discrete SL₂(ℂ) is divisible.
+- **Theorem B** applies to every algebraically closed field F, every prime ℓ including the field characteristic, and every m ≥ 1. First homology of Gₘ with coefficients in the diagonal tensor square of the Steinberg module vanishes. Both H_d(Gₘ,Gₘ₋₁;k) and H_d(Sₘ,Sₘ₋₁;k) vanish for 0 ≤ d < 2m. Over ℂ the top Chern class detects nonvanishing at 2m for GL in every positive rank and SL for m ≥ 2.
+- **Complex comparison** holds through degree 2n for GLₙ, SLₙ and PSLₙ with finite abelian coefficients, including primes dividing n. In rank three it reaches degree six. The ordinary relative vanishing also extends to finite abelian coefficients.
+- **Theorem C** assumes ℓ is invertible in F. In degrees through 2n it gives étale comparison for GLₙ and SLₙ and a uniform existential bound on the support needed to fill a bar boundary of bounded support.
 
-The results leave the general conjecture, degree five for SL₂(ℂ), degree four for the discrete compact group SU(2), and equality at the stability boundary outside their scope.
+Sections 2–3 construct compatible lifts of products and a surjection from ordered symbols onto twisted homology. Sections 4–5 use an integral tensor identity and polynomial variation in one slot. Section 6 transfers vanishing to ordinary homology. In rank four the first possible relative cell has degree nine, which excludes a differential hitting ordinary degree seven.
+
+Section 8 identifies the remaining degree-five comparison kernel in rank two. The scalar line must first be removed from second homology with double Steinberg coefficients. The general comparison conjecture, degree five for SL₂(ℂ) and degree four for discrete SU(2) remain open here.
+
+## Menet’s six-point cycle
+
+Appendix A proves that the [six-point class](https://doi.org/10.5281/zenodo.25618794) retains exact order three integrally over ℂ. Away from three, multiply the seven-letter chain B by the inverse of three. At three, the program builds a filling over ℚ(ζ₁₈) on twenty points. It checks all faces both in the dihedral quotient and independently by projective normalization in ℚ[z]/(z⁶ − z³ + 1).
+
+The function `nine_fill()` returns the 1,272-term dictionary on dihedral orbit representatives. Labels 0 and 1 are infinity and zero. Label 2+j represents ζ₁₈ʲ for 0 ≤ j < 18. Values are coefficients modulo three. To print the chain in lexicographic order, run the following command in this directory.
+
+```sh
+python3 -I -B -c 'import runpy; fill = runpy.run_path("verify.py")["nine_fill"](); print(sorted(fill.items()))'
+```
 
 ## Reproduction
 
-Use Python 3.9 or newer with assertions enabled. The program uses only the standard library, has no external data dependencies and runs offline.
+Use Python 3.9 or newer with assertions enabled. The verifier runs offline with the standard library alone. A successful run ends with `PASS` and exits with status zero. The checksum command checks the supplied files before rebuilding the PDF. A fresh PDF build can have different creation metadata.
 
 ```sh
-python3 verify.py
+shasum -a 256 -c SHA256SUMS.txt
+python3 -I -B verify.py
+tectonic main.tex
 ```
 
-A successful run ends with `PASS` and exits with status zero. Run pdfLaTeX three times to resolve references and bookmarks.
+## Scope of the checks
 
-```sh
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-```
-
-## What the program checks
-
-| Calculation | Scope |
+| Calculation | Exact scope |
 | --- | --- |
-| Flags and duality | Signed adjacent block mergers derive the exceptional graph, its integral incidence rank and the action on its cokernel. Marked rows are also built by subset deletion. |
-| Apartments and products | Two shuffles, 15 ordered trees, the duality table, the scalar component and finite plane tests. Actual product ranks are 56 and 585 over the planes of orders 2 and 3 at coefficient primes 2, 3 and 5. |
-| Small primes | Polynomial cross multiplication checks both specializations and their common term. Separate finite parameter tests include fields of orders 23 and 32 at coefficient prime 3. |
-| Bar chains and cells | Carry pairings, normalized cyclic boundaries, and the minimum over cell partitions through rank 512. |
-| Ordered configurations | Five-term faces and inversion over fields of orders 5, 7 and 11. The eight-point model checks the two signed lists against fixed digests, evaluates the transfer, and tests the cyclic map from order 3 to order 9. |
+| Rank-three identities | Signed mergers and subset deletion, marked rows, the two-block incidence graph, duality, square specializations by polynomial cross multiplication, and scalar and cyclic bar tests. Product ranks in the planes of orders 2 and 3 are 56 and 585 at coefficient primes 2, 3 and 5. |
+| Trees and flags | Signed supports, two-slot balance, every split size and antipode examples through rank 6. Direct standard apartment enumeration over 𝔽₂ through rank 5. The rank-4 triangular check covers 20,160 ordered bases and 4,096 pivots. Products use all splits of one representative per level pattern. The extra balance test at rank 4 uses a seeded sample. |
+| Tensor identity (11) | Generic and collapsed formal labels in ranks 2–4, including constant denominators. Before taking the shuffle quotient the sums agree over the integers. Polynomial checks through rank 5 project divisors to prime-field roots. They include 52 root choices, 52 leading-coefficient cases, 40 rational cases and 216 power substitutions. |
+| Direct descent | Four rank-4 examples expand (9) without the tensor or divisor routine. For distinct and repeated entries the nonzero blocks number 7 and 5 modulo two, 26 and 17 modulo three. Each reduces to zero by shuffle elimination. |
+| Degree estimates | Both the auxiliary calculation with improved cell degrees only in ranks 1–3 and the all-rank estimate are tested through rank 512. |
+| Ordered configurations | Five-term faces and inversion over fields of orders 5, 7 and 11. Both normalized lists match fixed digests. Four transfer evaluations equal −2. The mod-three filling has 1,342 terms before taking dihedral orbits and its boundary has 36 terms. |
 
-For the two list digests, normalize the first three points to infinity, zero and one. Express each remaining coordinate as a pair of reduced fraction strings in the basis 1, ω. Sort the pairs consisting of a tuple of coordinates and its signed coefficient, then take SHA-256 of the UTF-8 encoded Python representation of the list.
+For the two reference digests, normalize the first three points to infinity, zero and one. Encode the remaining coordinates by pairs of reduced fraction strings in the basis 1, ω. Sort the pairs of normalized tails and signed coefficients. The digest is SHA-256 of the UTF-8 encoded Python representation of that sorted list.
 
 ### Supplementary finite examples
 
-The program also constructs binary polyhedral groups and projective linear groups over three small fields. It checks multiplication tables, stabilizer rows and ordered orbit deletion matrices through column five. Entries in each printed rank list start at degree zero. Group dimensions use periodicity or stable elements. Higher differentials reported for the projective groups are inferred from dimensions.
+The program also constructs binary polyhedral groups and small projective linear groups. It checks multiplication, stabilizer rows and ordered orbit deletion matrices through column five. Printed rank lists start in degree zero. Group dimensions use periodicity or stable elements. The projective higher differentials are inferred from dimensions.
 
-For the complete finite orbit series, let g be the homology dimensions of the effective group, p those of the first two equivariant columns, and r the ranks of their maps to group homology. In degrees 3 through N−2 on N points, the free quotient by those columns gives `h[i] = g[i] - r[i] + p[i-1] - r[i-1]`. The program uses the resulting formulas for the middle terms and Euler characteristic for the top term. Only the first six boundary ranks are compared with enumerated matrices.
+For the full orbit series on N points, let g be the homology dimensions of the effective group, p those of the first two equivariant columns, and r the ranks of their maps to group homology. The free quotient by those columns gives `h[i] = g[i] - r[i] + p[i-1] - r[i-1]` for 3 ≤ i ≤ N−2. The program uses the resulting formulas in these degrees and Euler characteristic in top degree. Only the first six boundary ranks are compared with enumerated matrices.
 
-These calculations check explicit identities and finite examples. The infinite-field arguments, convergence and naturality of the spectral sequences, the comparison and cellular theorems, and the ultraproduct proof require the mathematical arguments in the paper.
+The all-rank proofs, specialization between algebraically closed fields, spectral sequences, comparison theorems, cellular approximation and ultraproduct argument are outside the finite checks. No formal proof assistant is required or bundled.
